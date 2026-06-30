@@ -1,0 +1,32 @@
+<div class="modal-backdrop" (click)="close()"></div>
+<div class="modal">
+  <h3>{{ 'GOALS.NEW' | translate }}</h3>
+  <form (ngSubmit)="submit()">
+    <input [(ngModel)]="goal" name="goal" placeholder="Ziel" required />
+    <!-- when opened from the calendar (`date` is provided) we don't show the attachType choice -->
+    <div *ngIf="!date" style="margin:8px 0">
+      <label><input type="radio" name="attachType" [(ngModel)]="attachType" [value]="'day'" /> An Tag anhängen</label>
+      <label style="margin-left:12px"><input type="radio" name="attachType" [(ngModel)]="attachType" [value]="'focus'" /> An Fokusblock anhängen</label>
+    </div>
+    <div *ngIf="attachType === 'focus'" style="margin-bottom:8px">
+      <label>Fokusblock wählen</label>
+      <select [(ngModel)]="selectedFocusBlockId" name="selectedFocusBlockId">
+        <option [ngValue]="null">-- wählen --</option>
+        <option *ngFor="let b of blocks || []" [value]="b.id">{{b.goal}} ({{formatDate(b.startAt?.substring(0,10))}} {{b.startAt | date:'HH:mm'}})</option>
+      </select>
+    </div>
+    <div *ngIf="attachType === 'day'">
+      <label>Datum</label>
+      <input [(ngModel)]="startDateField" name="startDateField" type="date" />
+      <!-- when modal is NOT opened from calendar, allow an optional end date; when opened from calendar (date provided) we only want a single date -->
+      <div *ngIf="!date" style="margin-top:8px">
+        <label>Ende Datum (optional)</label>
+        <input [(ngModel)]="endDateField" name="endDateField" type="date" />
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" (click)="close()">Abbrechen</button>
+      <button type="submit">Speichern</button>
+    </div>
+  </form>
+</div>

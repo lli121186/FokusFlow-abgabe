@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow cleartext traffic to localhost for development -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain> <!-- Android emulator host -->
+        <!-- AWS Load Balancer -->
+        <domain includeSubdomains="true">foksuflow-alb-489745050.eu-north-1.elb.amazonaws.com</domain>
+    </domain-config>
+    
+    <!-- All other traffic must use HTTPS -->
+    <default-config cleartextTrafficPermitted="false" />
+</network-security-config>

@@ -1,0 +1,216 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "CALENDAR": "Calendar",
+    "GOALS": "Goals",
+    "SETTINGS": "Settings"
+  },
+  "TOPBAR": {
+    "NOTIFICATIONS": "Notifications"
+  },
+  "APP": {
+    "TITLE": {
+      "HOME": "Home",
+      "FOCUS": "Calendar",
+      "REFLECTIONS": "Goals",
+      "PREFERENCES": "Settings",
+      "ANALYTICS": "Analytics"
+    },
+    "SUBTITLE": {
+      "HOME": "Week overview, daily goals, current focus block",
+      "FOCUS": "Plan your day and focus blocks",
+      "REFLECTIONS": "Define daily goals and reflect on your progress",
+      "PREFERENCES": "Edit profile and manage notifications",
+      "ANALYTICS": "Overview of focus time and goal achievement"
+    }
+  },
+  "NOTIF": {
+    "TITLE": "Notifications",
+    "CLOSE": "Close",
+    "SETTINGS": "Settings"
+  },
+  "SIDEBAR": {
+    "LOGOUT": "Logout",
+    "SETTINGS": "Settings"
+  },
+  "GOALS": {
+    "TITLE": "Daily Goals",
+    "NEW": "New Goal",
+    "ADD_NEW": "+ New Goal",
+    "DAILY_GOALS": "Daily Goals",
+    "NO_GOALS": "No daily goals",
+    "NO_FOCUS_BLOCKS": "No focus blocks available",
+    "NO_FOCUS_BLOCKS_DATE": "No focus blocks for this date"
+  },
+  "REFLECTIONS": {
+    "TITLE": "Reflections",
+    "NO_REFLECTIONS": "No reflections",
+    "NO_REFLECTIONS_TODAY": "No reflections for today",
+    "NO_REFLECTIONS_FOUND": "No reflections found",
+    "NO_REFLECTIONS_DAY": "No reflections for this day",
+    "NO_NOTE": "— No note —",
+    "FOCUS_BLOCKS_ON": "Focus blocks on {{date}}",
+    "GOALS_PER_FOCUS_BLOCK": "Goals per focus block",
+    "FOCUS_BLOCK": "Focus block:",
+    "GOAL_LABEL": "Goal:",
+    "GOALS_LABEL": "Goals:"
+  },
+  "COMMON": {
+    "SHOW_MORE": "Show more",
+    "SHOW_LESS": "Show less",
+    "CLOSE": "Close",
+    "DAY_DETAILS": "Day Details",
+    "CANCEL": "Cancel",
+    "SAVE": "Save",
+    "CREATE": "Create",
+    "SCORE": "Score",
+    "VALUE": "Value",
+    "TODAY": "today"
+  },
+  "PREFERENCES": {
+    "TITLE": "Settings",
+    "SUBTITLE": "Manage your personal preferences and notification settings",
+    "PROFILE": {
+      "TITLE": "User Profile",
+      "NAME": "Name",
+      "NAME_PLACEHOLDER": "Your name",
+      "EMAIL": "Email",
+      "EMAIL_PLACEHOLDER": "your@email.com",
+      "PHONE": "Phone Number",
+      "PHONE_PLACEHOLDER": "+41 79 123 45 67",
+      "PHONE_HINT": "In international format (e.g. +41 79 123 45 67)"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Notifications",
+      "EMAIL": "Email Notifications",
+      "EMAIL_DESC": "Receive notifications via email",
+      "PUSH": "Push Notifications",
+      "PUSH_DESC": "Receive browser notifications",
+      "SMS": "SMS Notifications",
+      "SMS_DESC": "Receive important notifications via SMS",
+      "NOTIFICATION_EMAIL": "Notification Email",
+      "NOTIFICATION_EMAIL_PLACEHOLDER": "notification@email.com",
+      "NOTIFICATION_EMAIL_HINT": "Email address for notifications (if different)"
+    },
+    "PASSWORD": {
+      "TITLE": "Change Password",
+      "CURRENT": "Current Password",
+      "NEW": "New Password",
+      "CONFIRM": "Confirm New Password",
+        "MIN_LENGTH": "At least 6 characters",
+      "CHANGE_BUTTON": "Change Password"
+    },
+    "SAVE_BUTTON": "Save"
+  },
+  "TODAY": {
+    "GREETING_MORNING": "Good Morning",
+    "GREETING_AFTERNOON": "Good Afternoon",
+    "GREETING_EVENING": "Good Evening",
+    "NEW_GOAL": "New Daily Goal",
+    "ADD_GOAL": "+ New Daily Goal",
+    "GOAL_DESCRIPTION": "Goal description",
+    "RATE_GOAL": "Rate Goal",
+    "RATE": "Rate",
+      "REFLECT": "Reflect",
+      "ADD": "Add",
+      "REFLECTION": "Reflection",
+      "NOTE": "Note",
+      "NOTE_PLACEHOLDER": "Short note...",
+      "START": "START",
+      "OVERVIEW": "Daily Overview",
+    "DAY_REVIEW": "Day Review",
+    "REFLECTION_COUNT": "reflection(s)",
+    "NEW_REFLECTION": "New Reflection",
+    "HIDE_FORM": "Hide Form",
+    "CURRENT_FOCUS": "Current Focus Block",
+    "NO_FOCUS": "No active focus block",
+    "SELECT_FOCUS_HINT": "Please select a focus block first to create a reflection.",
+    "ADD_FOCUS": "+ Focus Block",
+    "ADD_GOAL_BTN": "+ Daily Goal",
+    "WEEK_VIEW": "Week View"
+  },
+  "LOGIN": {
+    "USERNAME": "Username",
+    "PASSWORD": "Password",
+    "LOGIN_BUTTON": "Login",
+    "REGISTER": "Register"
+  },
+  "REGISTER": {
+    "TITLE": "Register",
+    "USERNAME": "Username",
+    "EMAIL": "E-Mail",
+    "PASSWORD": "Password",
+    "REPEAT_PASSWORD": "Repeat Password",
+    "SUBMIT": "Register",
+    "LOGIN": "Login"
+  },
+  "ANALYTICS": {
+    "OVERVIEW": "Analytics Overview",
+    "FROM": "From",
+    "TO": "To",
+    "FETCH": "Fetch",
+    "DAY": "Day",
+    "FOCUS_MINUTES": "Focus Minutes",
+    "BLOCKS": "Blocks",
+    "AVG_SCORE": "Avg Score"
+  },
+  "WORKSPACE": {
+    "CHIP_LABEL": "Workspace",
+    "MODAL_TITLE": "Switch Workspace",
+    "MODAL_SUBTITLE": "Choose or create a workspace",
+    "LIST_TITLE": "Available Workspaces",
+    "NO_WORKSPACES": "No workspaces yet.",
+    "ACTIVE": "Active",
+    "CREATE_SECTION": "Create New Workspace",
+    "NAME_LABEL": "Workspace Name",
+    "NAME_PLACEHOLDER": "Enter workspace name",
+    "KIND_LABEL": "Type",
+    "KIND_PERSONAL": "Personal",
+    "KIND_FAMILY": "Family",
+    "KIND_TEAM": "Team",
+    "CREATE_BUTTON": "Create Workspace",
+    "CREATING_BUTTON": "Creating…",
+    "CLOSE_BUTTON": "Close",
+    "NAME_REQUIRED": "Name required",
+    "ERROR": "Failed to create workspace",
+    "LOADING": "Loading workspaces…"
+  },
+  "FOCUS": {
+    "NEW_TITLE": "New Focus Block",
+    "EDIT_TITLE": "Edit Focus Block",
+    "LABEL": {
+      "GOAL": "Goal",
+      "START_DATE": "Start Date",
+      "END_DATE": "End Date",
+      "DESCRIPTION": "Description",
+      "CHECKUP_DATE": "Checkup Date"
+    },
+    "PLACEHOLDER": {
+      "GOAL": "Short description",
+      "DESCRIPTION": "When checkup? Extra info",
+      "REFLECTION": "Short reflection"
+    },
+    "EXTRAGOALS": {
+      "TITLE": "Extra Goals"
+    },
+    "EXTRA": {
+      "TITLE": "Additional Goal",
+      "REMOVE": "Remove"
+    },
+    "ADD_EXTRA": "Add another goal",
+    "COLOR": "Color",
+    "ACTION": {
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      "CREATE": "Create",
+      "DELETE": "Delete"
+    },
+    "REFLECTION": {
+      "TITLE": "Add Reflection",
+      "SCORE": "Score (1-10)",
+      "NOTE": "Note",
+      "SAVE": "Save Reflection",
+      "NO_EXISTING": "No existing reflections"
+    }
+  }
+}

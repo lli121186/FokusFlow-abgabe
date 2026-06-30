@@ -1,0 +1,64 @@
+========================================================
+  FokusFlow – Backend Tests per Module  |  30.06.2026
+========================================================
+
+── common-security ─────────────────────────────────────
+  JwtAuthFilterTest               Tests run: 12  PASS
+
+── gateway-service ─────────────────────────────────────
+  GatewayCorsConfigTest           Tests run:  7  PASS
+  JwtForwardingFilterSecurityTest Tests run:  8  PASS
+  JwtForwardingFilterTest         Tests run:  5  PASS
+  Module total                    Tests run: 20  PASS
+
+── auth-service ─────────────────────────────────────────
+  AuthControllerTest              Tests run: 13  PASS
+  AuthCookieTest                  Tests run:  1  PASS
+  AuthIntegrationTest             Tests run: 12  PASS
+  UserRepositoryIntegrationTest   Tests run: 10  PASS
+  JwtTokenTest                    Tests run:  4  PASS
+  PasswordEncoderTest             Tests run:  5  PASS
+  SecurityConfigTest              Tests run:  8  PASS
+  AuthApplicationServiceTest      Tests run: 17  PASS
+  LoginRateLimiterTest            Tests run:  4  PASS
+  ProductionSecretGuardTest       Tests run:  5  PASS
+  Module total                    Tests run: 79  PASS
+
+── planner-service ──────────────────────────────────────
+  PlanIntegrationTest             Tests run:  4  PASS
+  GoalControllerTest              Tests run: 11  PASS
+  PlanControllerTest              Tests run: 11  PASS
+  PlanShareControllerTest         Tests run: 16  PASS
+  PlanShareRoleMatrixTest         Tests run: 22  PASS
+  Module total                    Tests run: 64  PASS
+
+── focus-service ────────────────────────────────────────
+  FocusRepoIntegrationTest        Tests run: 12  PASS
+  FocusAuthorizationTest          Tests run:  7  PASS
+  FocusSecurityTest               Tests run: 16  PASS
+  FocusControllerTest             Tests run:  9  PASS
+  Module total                    Tests run: 44  PASS
+
+── reflection-service ───────────────────────────────────
+  ReflectionRepoIntegrationTest   Tests run: 11  PASS
+  ReflectionControllerTest        Tests run: 24  PASS
+  Module total                    Tests run: 35  PASS
+
+── preferences-service ──────────────────────────────────
+  PreferencesControllerTest       Tests run: 14  PASS
+  Module total                    Tests run: 14  PASS
+
+── analytics-service ────────────────────────────────────
+  ConsumersTest                   Tests run: 11  PASS
+  AnalyticsControllerTest         Tests run:  8  PASS
+  Module total                    Tests run: 19  PASS
+
+── notification-service ─────────────────────────────────
+  ConsumersTest                   Tests run:  9  PASS
+  FcmTokenStoreTest               Tests run: 12  PASS
+  NotificationControllerTest      Tests run: 20  PASS
+  Module total                    Tests run: 41  PASS
+
+========================================================
+  BACKEND TOTAL   328 tests   0 failures   BUILD SUCCESS
+========================================================

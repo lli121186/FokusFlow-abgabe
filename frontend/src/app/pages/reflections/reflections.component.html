@@ -1,0 +1,83 @@
+<div class="grid two-col">
+  <div class="card reflections-panel">
+    <div class="panel-header">
+      <h3>{{ 'REFLECTIONS.TITLE' | translate }}</h3>
+      <div class="date-control">
+        <label class="visually-hidden">Datum</label>
+        <input type="date" [(ngModel)]="selectedDate" name="selectedDate" />
+      </div>
+    </div>
+
+    <section class="day-blocks" *ngIf="(blocks$ | async) as blocks">
+      <h4 class="section-title">{{ 'REFLECTIONS.FOCUS_BLOCKS_ON' | translate:{ date: formatDateGerman(selectedDate) } }}</h4>
+      <div class="blocks-list">
+        <ng-container *ngFor="let b of blocks">
+          <div class="block-item" *ngIf="dateKey(b.startAt) === selectedDate">
+            <div class="block-main">
+              <div class="block-labels">
+                <span class="label-key">{{ 'REFLECTIONS.FOCUS_BLOCK' | translate }}</span>
+                <span class="label-val">{{ formatDateGerman(dateKey(b.startAt)) }}</span>
+                <span class="label-key" style="margin-left:12px">{{ 'REFLECTIONS.GOAL_LABEL' | translate }}</span>
+                <span class="label-val label-goal">{{ b.goal }}</span>
+              </div>
+              <div class="block-meta">{{ b.startAt | date:'HH:mm' }} — {{ b.endAt | date:'HH:mm' }}</div>
+            </div>
+            <div class="block-goals" *ngIf="blockGoals(b)?.length">
+              <small class="goals-label">{{ 'REFLECTIONS.GOALS_LABEL' | translate }}</small>
+              <ul>
+                <li *ngFor="let g of blockGoals(b)">{{ g }}</li>
+              </ul>
+            </div>
+          </div>
+        </ng-container>
+        <div *ngIf="!blocks || (blocks | json) === '[]'" class="empty">{{ 'GOALS.NO_FOCUS_BLOCKS_DATE' | translate }}</div>
+      </div>
+    </section>
+
+    <section class="day-reflections">
+      <h4 class="section-title">{{ 'REFLECTIONS.TITLE' | translate }} {{ formatDateGerman(selectedDate) }}</h4>
+      <div *ngIf="(reflections$ | async) as reflections">
+        <div class="ref-list" *ngIf="reflectionsForSelectedDate(reflections) as filtered">
+          <ng-container *ngIf="filtered.length > 0; else noReflections">
+            <div class="ref-item" *ngFor="let r of filtered">
+              <div class="ref-header">
+                <div class="ref-time">{{ formatDateTime(r.createdAt) }}</div>
+                <div class="score-badge">{{ r.score ?? '-' }}</div>
+              </div>
+              <div class="ref-note" *ngIf="r.note">{{ r.note }}</div>
+              <div class="ref-empty" *ngIf="!r.note">{{ 'REFLECTIONS.NO_NOTE' | translate }}</div>
+            </div>
+          </ng-container>
+          <ng-template #noReflections>
+            <div class="empty">{{ 'REFLECTIONS.NO_REFLECTIONS_FOUND' | translate }}</div>
+          </ng-template>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="card blocks-panel">
+    <div class="panel-header">
+      <h3>{{ 'REFLECTIONS.GOALS_PER_FOCUS_BLOCK' | translate }}</h3>
+    </div>
+    <div *ngIf="(blocks$ | async) as blocks">
+      <div *ngFor="let b of blocks" class="block-goals">
+        <div class="block-item">
+          <div class="block-main">
+            <div class="block-labels">
+              <span class="label-key">{{ 'REFLECTIONS.FOCUS_BLOCK' | translate }}</span>
+              <span class="label-val">{{ formatDateGerman(dateKey(b.startAt)) }}</span>
+              <span class="label-key" style="margin-left:12px">{{ 'REFLECTIONS.GOAL_LABEL' | translate }}</span>
+              <span class="label-val label-goal">{{ b.goal }}</span>
+            </div>
+            <div class="block-meta small">{{ b.startAt | date:'HH:mm' }} — {{ b.endAt | date:'HH:mm' }}</div>
+          </div>
+          <ul>
+            <li *ngFor="let g of blockGoals(b)">{{ g }}</li>
+          </ul>
+        </div>
+      </div>
+      <div *ngIf="!blocks || blocks.length === 0" class="empty">{{ 'GOALS.NO_FOCUS_BLOCKS' | translate }}</div>
+    </div>
+  </div>
+</div>

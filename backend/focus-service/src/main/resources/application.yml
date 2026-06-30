@@ -1,0 +1,29 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: focus-service
+  datasource:
+    url: jdbc:postgresql://postgres:5432/fokusflow
+    username: fokus
+    password: fokus
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info

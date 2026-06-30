@@ -1,0 +1,228 @@
+services:
+  postgres:
+    build:
+      context: ..
+      dockerfile: datenbank/Dockerfile
+    image: foksuflow-postgres:16
+    container_name: foksuflow_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fokusflow
+      POSTGRES_USER: fokusflow
+      POSTGRES_PASSWORD: "f3r13n"
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U fokusflow" ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ../datenbank/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - fokusflow_net
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    ports:
+      - "2181:2181"
+    networks:
+      - fokusflow_net
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    depends_on:
+      - zookeeper
+    ports:
+      - "9093:9093"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    networks:
+      - fokusflow_net
+
+  gateway-service:
+    build:
+      context: ..
+      dockerfile: backend/gateway-service/Dockerfile
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - JWT_SECRET=change-this-secret-for-prod-please-keep-it-long
+      - FOKUSFLOW_CORS_ALLOWED_ORIGINS=http://localhost:4200,https://*.app.github.dev,http://localhost:8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - auth-service
+      - planner-service
+      - focus-service
+      - reflection-service
+      - preferences-service
+      - analytics-service
+      - notification-service
+    networks:
+      - fokusflow_net
+
+  auth-service:
+    build:
+      context: ..
+      dockerfile: backend/auth-service/Dockerfile
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - JWT_SECRET=change-this-secret-for-prod-please-keep-it-long
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fokusflow
+      - SPRING_DATASOURCE_USERNAME=fokusflow
+      - SPRING_DATASOURCE_PASSWORD=f3r13n
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres
+    networks:
+      - fokusflow_net
+
+  planner-service:
+    build:
+      context: ..
+      dockerfile: backend/planner-service/Dockerfile
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fokusflow
+      - SPRING_DATASOURCE_USERNAME=fokusflow
+      - SPRING_DATASOURCE_PASSWORD=f3r13n
+      - JWT_SECRET=change-this-secret-for-prod-please-keep-it-long
+      - SPRING_FLYWAY_ENABLED=false
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=validate
+    ports:
+      - "8082:8082"
+    depends_on:
+      - postgres
+    networks:
+      - fokusflow_net
+
+  focus-service:
+    build:
+      context: ..
+      dockerfile: backend/focus-service/Dockerfile
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fokusflow
+      - SPRING_DATASOURCE_USERNAME=fokusflow
+      - SPRING_DATASOURCE_PASSWORD=f3r13n
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - SPRING_FLYWAY_ENABLED=false
+      - JWT_SECRET=change-this-secret-for-prod-please-keep-it-long
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=validate
+    ports:
+      - "8084:8084"
+    depends_on:
+      - postgres
+      - kafka
+    networks:
+      - fokusflow_net
+
+  reflection-service:
+    build:
+      context: ..
+      dockerfile: backend/reflection-service/Dockerfile
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fokusflow
+      - SPRING_DATASOURCE_USERNAME=fokusflow
+      - SPRING_DATASOURCE_PASSWORD=f3r13n
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - JWT_SECRET=change-this-secret-for-prod-please-keep-it-long
+      - SPRING_FLYWAY_ENABLED=false
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=validate
+    ports:
+      - "8085:8085"
+    depends_on:
+      - postgres
+      - kafka
+    networks:
+      - fokusflow_net
+
+  preferences-service:
+    build:
+      context: ..
+      dockerfile: backend/preferences-service/Dockerfile
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fokusflow
+      - SPRING_DATASOURCE_USERNAME=fokusflow
+      - SPRING_DATASOURCE_PASSWORD=f3r13n
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - JWT_SECRET=change-this-secret-for-prod-please-keep-it-long
+      - SPRING_FLYWAY_ENABLED=false
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=validate
+    ports:
+      - "8086:8086"
+    depends_on:
+      - postgres
+      - kafka
+    networks:
+      - fokusflow_net
+
+  analytics-service:
+    build:
+      context: ..
+      dockerfile: backend/analytics-service/Dockerfile
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fokusflow
+      - SPRING_DATASOURCE_USERNAME=fokusflow
+      - SPRING_DATASOURCE_PASSWORD=f3r13n
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - JWT_SECRET=change-this-secret-for-prod-please-keep-it-long
+      - SPRING_FLYWAY_ENABLED=false
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=validate
+    ports:
+      - "8087:8087"
+    depends_on:
+      - postgres
+      - kafka
+    networks:
+      - fokusflow_net
+
+  notification-service:
+    build:
+      context: ..
+      dockerfile: backend/notification-service/Dockerfile
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - JWT_SECRET=change-this-secret-for-prod-please-keep-it-long
+      - MAIL_HOST=${MAIL_HOST:-smtp.gmail.com}
+      - MAIL_PORT=${MAIL_PORT:-587}
+      - MAIL_USERNAME=${MAIL_USERNAME}
+      - MAIL_PASSWORD=${MAIL_PASSWORD}
+      - MAIL_FROM=${MAIL_FROM:-noreply@fokusflow.ch}
+      - MAIL_TEST_RECIPIENT=livio.liechti@gmx.net
+      - AWS_REGION=${AWS_REGION:-eu-central-1}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_SNS_ENABLED=${AWS_SNS_ENABLED:-false}
+      - SMS_TEST_NUMBER=${SMS_TEST_NUMBER}
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/fokusflow
+      - SPRING_DATASOURCE_USERNAME=fokusflow
+      - SPRING_DATASOURCE_PASSWORD=f3r13n
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=validate
+      - SPRING_FLYWAY_ENABLED=false
+    ports:
+      - "8083:8083"
+    depends_on:
+      - kafka
+      - postgres
+    networks:
+      - fokusflow_net
+
+volumes:
+  db-data:
+
+networks:
+  fokusflow_net:
+    driver: bridge

@@ -1,0 +1,285 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: 009935184369.dkr.ecr.eu-north-1.amazonaws.com/foksuflow-postgres:16
+    container_name: foksuflow_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fokusflow
+      POSTGRES_USER: fokusflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U fokusflow" ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - fokusflow_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    container_name: foksuflow_zookeeper
+    restart: unless-stopped
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    ports:
+      - "2181:2181"
+    networks:
+      - fokusflow_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: foksuflow_kafka
+    restart: unless-stopped
+    depends_on:
+      zookeeper:
+        condition: service_started
+    ports:
+      - "9093:9093"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    networks:
+      - fokusflow_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  gateway-service:
+    image: 009935184369.dkr.ecr.eu-north-1.amazonaws.com/gateway-service:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: foksuflow_gateway
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fokusflow
+      SPRING_DATASOURCE_USERNAME: fokusflow
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+    networks:
+      - fokusflow_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  auth-service:
+    image: 009935184369.dkr.ecr.eu-north-1.amazonaws.com/auth-service:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: foksuflow_auth
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fokusflow
+      SPRING_DATASOURCE_USERNAME: fokusflow
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+    networks:
+      - fokusflow_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  focus-service:
+    image: 009935184369.dkr.ecr.eu-north-1.amazonaws.com/focus-service:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: foksuflow_focus
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fokusflow
+      SPRING_DATASOURCE_USERNAME: fokusflow
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+    networks:
+      - fokusflow_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  planner-service:
+    image: 009935184369.dkr.ecr.eu-north-1.amazonaws.com/planner-service:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: foksuflow_planner
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fokusflow
+      SPRING_DATASOURCE_USERNAME: fokusflow
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+    networks:
+      - fokusflow_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  analytics-service:
+    image: 009935184369.dkr.ecr.eu-north-1.amazonaws.com/analytics-service:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: foksuflow_analytics
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8087:8087"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fokusflow
+      SPRING_DATASOURCE_USERNAME: fokusflow
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+    networks:
+      - fokusflow_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  notification-service:
+    image: 009935184369.dkr.ecr.eu-north-1.amazonaws.com/notification-service:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: foksuflow_notification
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fokusflow
+      SPRING_DATASOURCE_USERNAME: fokusflow
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+    networks:
+      - fokusflow_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  preferences-service:
+    image: 009935184369.dkr.ecr.eu-north-1.amazonaws.com/preferences-service:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: foksuflow_preferences
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8086:8086"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fokusflow
+      SPRING_DATASOURCE_USERNAME: fokusflow
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+    networks:
+      - fokusflow_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  reflection-service:
+    image: 009935184369.dkr.ecr.eu-north-1.amazonaws.com/reflection-service:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: foksuflow_reflection
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fokusflow
+      SPRING_DATASOURCE_USERNAME: fokusflow
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+    networks:
+      - fokusflow_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    image: 009935184369.dkr.ecr.eu-north-1.amazonaws.com/fokusflow-frontend:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: foksuflow_frontend
+    restart: unless-stopped
+    depends_on:
+      gateway-service:
+        condition: service_healthy
+    ports:
+      - "80:80"
+    networks:
+      - fokusflow_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  db-data:
+    driver: local
+
+networks:
+  fokusflow_net:
+    driver: bridge

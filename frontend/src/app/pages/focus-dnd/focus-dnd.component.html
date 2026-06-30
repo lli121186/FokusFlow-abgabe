@@ -1,0 +1,101 @@
+<div class="modal-backdrop" (click)="close()"></div>
+<div class="modal">
+  <h3 *ngIf="!existingBlock">{{ 'FOCUS.NEW_TITLE' | translate }}</h3>
+  <h3 *ngIf="existingBlock">{{ 'FOCUS.EDIT_TITLE' | translate }}</h3>
+  <form (ngSubmit)="submit()">
+    <label>{{ 'FOCUS.LABEL.GOAL' | translate }}</label>
+    <input [(ngModel)]="goal" name="goal" [placeholder]="'FOCUS.PLACEHOLDER.GOAL' | translate" required />
+    <label>{{ 'FOCUS.LABEL.START_DATE' | translate }}</label>
+    <div class="date-row">
+      <button type="button" class="calendar-btn" (click)="openDatePicker(startDateInput)" title="Open calendar">📅</button>
+      <input #startDateInput [(ngModel)]="startDateField" (ngModelChange)="onStartDateChange($event)" name="startDateField" type="date" />
+      <div class="time-selects">
+        <select [(ngModel)]="startHour" name="startHour">
+          <option *ngFor="let h of hours" [value]="h">{{h | number:'2.0-0'}}:00</option>
+        </select>
+        <select [(ngModel)]="startMinute" name="startMinute">
+          <option *ngFor="let m of minutes" [value]="m">:{{m | number:'2.0-0'}}</option>
+        </select>
+      </div>
+    </div>
+    <label>{{ 'FOCUS.LABEL.END_DATE' | translate }}</label>
+    <div class="date-row">
+      <button type="button" class="calendar-btn" (click)="openDatePicker(endDateInput)" title="Open calendar">📅</button>
+      <input #endDateInput [(ngModel)]="endDateField" name="endDateField" type="date" />
+      <div class="time-selects">
+        <select [(ngModel)]="endHour" name="endHour">
+          <option *ngFor="let h of hours" [value]="h">{{h | number:'2.0-0'}}:00</option>
+        </select>
+        <select [(ngModel)]="endMinute" name="endMinute">
+          <option *ngFor="let m of minutes" [value]="m">:{{m | number:'2.0-0'}}</option>
+        </select>
+      </div>
+    </div>
+    <label>{{ 'FOCUS.LABEL.DESCRIPTION' | translate }}</label>
+    <textarea #descriptionTextarea [(ngModel)]="description" name="description" rows="3" [placeholder]="'FOCUS.PLACEHOLDER.DESCRIPTION' | translate"></textarea>
+    <div *ngIf="existingBlock && existingBlock.checkupAt" class="checkup-saved">
+      <label style="font-weight:600">📅 Gespeicherte Checkup-Zeit:</label>
+      <div style="margin-top:4px">{{formatDateTime(existingBlock.checkupAt)}}</div>
+    </div>
+    <label>{{ 'FOCUS.LABEL.CHECKUP_DATE' | translate }}</label>
+    <div class="date-row">
+      <button type="button" class="calendar-btn" (click)="openDatePicker(checkupDateInput)" title="Open calendar">📅</button>
+      <input #checkupDateInput [(ngModel)]="checkupDateField" name="checkupDateField" type="date" />
+      <div class="time-selects">
+        <select [(ngModel)]="checkupHour" name="checkupHour">
+          <option *ngFor="let h of hours" [value]="h">{{h | number:'2.0-0'}}:00</option>
+        </select>
+        <select [(ngModel)]="checkupMinute" name="checkupMinute">
+          <option *ngFor="let m of minutes" [value]="m">:{{m | number:'2.0-0'}}</option>
+        </select>
+      </div>
+    </div>
+    <div class="extra-goals-section">
+      <h4>{{ 'FOCUS.EXTRAGOALS.TITLE' | translate }}</h4>
+      <div *ngFor="let eg of extraGoals; let i = index" class="extra-goal">
+        <label>{{ 'FOCUS.EXTRA.TITLE' | translate }} {{i + 1}}</label>
+        <input [(ngModel)]="eg.title" name="extraTitle{{i}}" [placeholder]="'FOCUS.PLACEHOLDER.GOAL' | translate" />
+        <label>{{ 'FOCUS.LABEL.DESCRIPTION' | translate }}</label>
+        <input [(ngModel)]="eg.description" name="extraDesc{{i}}" [placeholder]="'FOCUS.PLACEHOLDER.DESCRIPTION' | translate" />
+        <div class="extra-actions"><button type="button" (click)="extraGoals.splice(i,1)">{{ 'FOCUS.EXTRA.REMOVE' | translate }}</button></div>
+      </div>
+      <button type="button" (click)="extraGoals.push({title:'', description:''})">{{ 'FOCUS.ADD_EXTRA' | translate }}</button>
+    </div>
+    <label>{{ 'FOCUS.COLOR' | translate }}</label>
+    <div class="color-row">
+      <input [(ngModel)]="color" name="color" type="color" class="color-input" />
+      <div class="palette">
+        <button *ngFor="let c of presetColors" type="button" class="swatch" [style.background]="c" (click)="color = c" [attr.aria-label]="c" [attr.aria-pressed]="color===c"></button>
+      </div>
+      <div class="color-label">{{color}}</div>
+    </div>
+    <div class="actions">
+        <button type="button" (click)="close()">{{ 'FOCUS.ACTION.CANCEL' | translate }}</button>
+        <button type="submit">{{ existingBlock ? ('FOCUS.ACTION.SAVE' | translate) : ('FOCUS.ACTION.CREATE' | translate) }}</button>
+        <button *ngIf="existingBlock && existingBlock.id" type="button" class="delete-btn" (click)="onDeleteClick()">{{ 'FOCUS.ACTION.DELETE' | translate }}</button>
+    </div>
+  </form>
+  <div *ngIf="existingBlock" class="reflection">
+    <h4>{{ 'FOCUS.REFLECTION.TITLE' | translate }}</h4>
+    <label>{{ 'FOCUS.REFLECTION.SCORE' | translate }}</label>
+    <input type="number" [(ngModel)]="refScore" name="refScore" min="0" max="10" />
+    <label>{{ 'FOCUS.REFLECTION.NOTE' | translate }}</label>
+    <textarea [(ngModel)]="refNote" name="refNote" rows="2" [placeholder]="'FOCUS.PLACEHOLDER.REFLECTION' | translate"></textarea>
+    <div class="reflection-actions">
+      <button (click)="submitReflection()">{{ 'FOCUS.REFLECTION.SAVE' | translate }}</button>
+    </div>
+    <div class="existing-reflections" style="margin-top:12px">
+      <div *ngIf="(reflections$ | async) as reflections">
+        <div *ngIf="reflectionsForBlock(reflections).length === 0">{{ 'FOCUS.REFLECTION.NO_EXISTING' | translate }}</div>
+        <ul>
+          <li *ngFor="let r of reflectionsForBlock(reflections)">
+            <div class="ref-item">
+              <div class="ref-meta">{{ r.createdAt ? formatDateTime(r.createdAt) : '' }} — {{ 'FOCUS.REFLECTION.SCORE' | translate }}: {{ r.score }}</div>
+              <div class="ref-note">{{ r.note }}</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

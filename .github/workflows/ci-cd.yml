@@ -1,0 +1,442 @@
+name: FokusFlow CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+env:
+  AWS_REGION: eu-north-1
+  ECR_REGISTRY: 009935184369.dkr.ecr.eu-north-1.amazonaws.com
+  ECS_CLUSTER: fokusflow
+  SNS_TOPIC_ARN: arn:aws:sns:eu-north-1:009935184369:fokusflow.fifo
+
+jobs:
+  # Tests für Backend Services
+  test-backend:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [
+          analytics-service,
+          auth-service,
+          focus-service,
+          gateway-service,
+          notification-service,
+          planner-service,
+          preferences-service,
+          reflection-service
+        ]
+    
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v5
+
+    - name: Setup Java
+      uses: actions/setup-java@v5
+      with:
+        distribution: 'temurin'
+        java-version: '21'
+        cache: 'maven'
+
+    - name: Build common-security module
+      working-directory: ./backend
+      run: mvn -B -pl .,common-security install -DskipTests
+
+    - name: Run Tests
+      working-directory: ./backend/${{ matrix.service }}
+      run: mvn -B verify
+
+  # Tests für Frontend
+  test-frontend:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v5
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: 'frontend/package-lock.json'
+
+    - name: Install Dependencies
+      working-directory: ./frontend
+      run: npm ci
+
+    - name: Lint Code
+      working-directory: ./frontend
+      run: npm run lint
+
+    - name: Build Frontend
+      working-directory: ./frontend
+      run: npm run build
+
+    - name: Run Frontend Tests
+      working-directory: ./frontend
+      run: npm test -- --watch=false --browsers=ChromeHeadless
+
+  # Security Scans für Backend
+  security-scan-backend:
+    runs-on: ubuntu-latest
+    needs: test-backend
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [
+          analytics-service,
+          auth-service,
+          focus-service,
+          gateway-service,
+          notification-service,
+          planner-service,
+          preferences-service,
+          reflection-service
+        ]
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v5
+
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v3
+      with:
+        languages: java
+
+    - name: Setup Java
+      uses: actions/setup-java@v5
+      with:
+        distribution: 'temurin'
+        java-version: '21'
+
+    - name: Build common-security for Analysis
+      working-directory: ./backend
+      run: mvn -B -pl .,common-security install -DskipTests
+
+    - name: Build service for Analysis
+      working-directory: ./backend
+      run: mvn -B -pl ${{ matrix.service }} package -DskipTests
+
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v3
+      continue-on-error: true
+
+    - name: Run Snyk Security Scan
+      continue-on-error: true
+      uses: snyk/actions/maven@master
+      env:
+        SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      with:
+        args: --severity-threshold=high --file=backend/${{ matrix.service }}/pom.xml
+
+    - name: Build Docker Image for Scanning
+      continue-on-error: true
+      working-directory: ./backend
+      run: |
+        docker build -f ${{ matrix.service }}/Dockerfile -t ${{ matrix.service }}:scan .
+
+    - name: Run Trivy Container Scan
+      continue-on-error: true
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: '${{ matrix.service }}:scan'
+        format: 'sarif'
+        output: 'trivy-results-${{ matrix.service }}.sarif'
+        severity: 'CRITICAL,HIGH'
+        exit-code: '0'
+
+    - name: Upload Trivy Scan Results
+      continue-on-error: true
+      uses: github/codeql-action/upload-sarif@v3
+      if: always() && hashFiles(format('trivy-results-{0}.sarif', matrix.service)) != ''
+      with:
+        sarif_file: 'trivy-results-${{ matrix.service }}.sarif'
+
+  # Security Scans für Frontend
+  security-scan-frontend:
+    runs-on: ubuntu-latest
+    needs: test-frontend
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v5
+
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v3
+      with:
+        languages: javascript
+
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v3
+      continue-on-error: true
+
+    - name: Run Snyk Security Scan
+      continue-on-error: true
+      uses: snyk/actions/node@master
+      env:
+        SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      with:
+        args: --severity-threshold=high --file=frontend/package.json
+
+    - name: Build Docker Image for Scanning
+      continue-on-error: true
+      working-directory: ./frontend
+      run: |
+        docker build -t frontend:scan .
+
+    - name: Run Trivy Container Scan
+      continue-on-error: true
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: 'frontend:scan'
+        format: 'sarif'
+        output: 'trivy-results-frontend.sarif'
+        severity: 'CRITICAL,HIGH'
+        exit-code: '0'
+
+    - name: Upload Trivy Scan Results
+      continue-on-error: true
+      uses: github/codeql-action/upload-sarif@v3
+      if: always() && hashFiles('trivy-results-frontend.sarif') != ''
+      with:
+        sarif_file: 'trivy-results-frontend.sarif'
+
+  # Build und Deploy Backend Services (nur bei Push auf main)
+  build-and-deploy-backend:
+    runs-on: ubuntu-latest
+    needs: [test-backend, security-scan-backend]
+    if: false
+    strategy:
+      matrix:
+        service: [
+          analytics-service,
+          auth-service,
+          focus-service,
+          gateway-service,
+          notification-service,
+          planner-service,
+          preferences-service,
+          reflection-service
+        ]
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v5
+
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@v5
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ env.AWS_REGION }}
+
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v2
+
+    - name: Build, Tag, and Push Image
+      working-directory: ./backend
+      env:
+        ECR_REPOSITORY: fokusflow-${{ matrix.service }}
+        IMAGE_TAG: ${{ github.sha }}
+      run: |
+        docker build -f ${{ matrix.service }}/Dockerfile -t $ECR_REPOSITORY .
+        docker tag $ECR_REPOSITORY:latest ${{ env.ECR_REGISTRY }}/$ECR_REPOSITORY:latest
+        docker tag $ECR_REPOSITORY:latest ${{ env.ECR_REGISTRY }}/$ECR_REPOSITORY:$IMAGE_TAG
+        docker push ${{ env.ECR_REGISTRY }}/$ECR_REPOSITORY:latest
+        docker push ${{ env.ECR_REGISTRY }}/$ECR_REPOSITORY:$IMAGE_TAG
+
+    - name: Update ECS Service
+      run: |
+        aws ecs update-service \
+          --cluster ${{ env.ECS_CLUSTER }} \
+          --service fokusflow-${{ matrix.service }} \
+          --force-new-deployment
+
+  # Build und Deploy Frontend (nur bei Push auf main)
+  build-and-deploy-frontend:
+    runs-on: ubuntu-latest
+    needs: [test-frontend, security-scan-frontend]
+    if: false
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v5
+
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@v5
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ env.AWS_REGION }}
+
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v2
+
+    - name: Build, Tag, and Push Frontend Image
+      working-directory: ./frontend
+      env:
+        ECR_REPOSITORY: fokusflow-frontend
+        IMAGE_TAG: ${{ github.sha }}
+      run: |
+        docker build -t $ECR_REPOSITORY .
+        docker tag $ECR_REPOSITORY:latest ${{ env.ECR_REGISTRY }}/$ECR_REPOSITORY:latest
+        docker tag $ECR_REPOSITORY:latest ${{ env.ECR_REGISTRY }}/$ECR_REPOSITORY:$IMAGE_TAG
+        docker push ${{ env.ECR_REGISTRY }}/$ECR_REPOSITORY:latest
+        docker push ${{ env.ECR_REGISTRY }}/$ECR_REPOSITORY:$IMAGE_TAG
+
+    - name: Update ECS Service
+      run: |
+        aws ecs update-service \
+          --cluster ${{ env.ECS_CLUSTER }} \
+          --service fokusflow-frontend \
+          --force-new-deployment
+
+  # Notification Job bei Fehlern
+  notify-failure:
+    runs-on: ubuntu-latest
+    needs: [test-backend, test-frontend, security-scan-backend, security-scan-frontend, build-and-deploy-backend, build-and-deploy-frontend]
+    if: false
+    
+    steps:
+    - name: Configure AWS Credentials
+      continue-on-error: true
+      uses: aws-actions/configure-aws-credentials@v5
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ env.AWS_REGION }}
+
+    - name: Send Email Notification via SNS
+      continue-on-error: true
+      run: |
+        aws sns publish \
+          --topic-arn ${{ env.SNS_TOPIC_ARN }} \
+          --message "❌ FokusFlow Pipeline Failed! 
+          
+          Repository: ${{ github.repository }}
+          Branch: ${{ github.ref_name }}
+          Commit: ${{ github.sha }}
+          Workflow: ${{ github.workflow }}
+          
+          Check: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+          --subject "🚨 FokusFlow CI/CD Pipeline Failure" \
+          --message-group-id "pipeline-notifications" \
+          --message-deduplication-id "${{ github.run_id }}-failure"
+
+    - name: Send Slack Notification
+      continue-on-error: true
+      uses: 8398a7/action-slack@v3
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      with:
+        status: failure
+        channel: '#fokusflow-alerts'
+        fields: repo,message,commit,author,action,eventName,ref,workflow
+        custom_payload: |
+          {
+            "text": "🚨 FokusFlow Pipeline Failed!",
+            "attachments": [{
+              "color": "danger",
+              "fields": [{
+                "title": "Repository",
+                "value": "${{ github.repository }}",
+                "short": true
+              }, {
+                "title": "Branch",
+                "value": "${{ github.ref_name }}",
+                "short": true
+              }, {
+                "title": "Commit",
+                "value": "${{ github.sha }}",
+                "short": true
+              }, {
+                "title": "Workflow",
+                "value": "${{ github.workflow }}",
+                "short": true
+              }],
+              "actions": [{
+                "type": "button",
+                "text": "View Logs",
+                "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              }]
+            }]
+          }
+
+    - name: Send Teams Notification
+      continue-on-error: true
+      uses: skitionek/notify-microsoft-teams@master
+      with:
+        webhook_url: ${{ secrets.TEAMS_WEBHOOK_URL }}
+        overwrite: |
+          {
+            "@type": "MessageCard",
+            "@context": "http://schema.org/extensions",
+            "themeColor": "FF0000",
+            "summary": "FokusFlow Pipeline Failed",
+            "sections": [{
+              "activityTitle": "🚨 FokusFlow CI/CD Pipeline Failure",
+              "activitySubtitle": "Repository: ${{ github.repository }}",
+              "facts": [{
+                "name": "Branch:",
+                "value": "${{ github.ref_name }}"
+              }, {
+                "name": "Commit:",
+                "value": "${{ github.sha }}"
+              }, {
+                "name": "Workflow:",
+                "value": "${{ github.workflow }}"
+              }],
+              "markdown": true
+            }],
+            "potentialAction": [{
+              "@type": "OpenUri",
+              "name": "View Logs",
+              "targets": [{
+                "os": "default",
+                "uri": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              }]
+            }]
+          }
+
+  # Success Notification
+  notify-success:
+    runs-on: ubuntu-latest
+    needs: [build-and-deploy-backend, build-and-deploy-frontend]
+    if: false
+    
+    steps:
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@v5
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ env.AWS_REGION }}
+
+    - name: Send Success Notification via SNS
+      run: |
+        aws sns publish \
+          --topic-arn ${{ env.SNS_TOPIC_ARN }} \
+          --message "✅ FokusFlow Pipeline Successful! 
+          
+          Repository: ${{ github.repository }}
+          Branch: ${{ github.ref_name }}
+          Commit: ${{ github.sha }}
+          
+          All services deployed successfully to ECS cluster: ${{ env.ECS_CLUSTER }}" \
+          --subject "✅ FokusFlow Deployment Successful" \
+          --message-group-id "pipeline-notifications" \
+          --message-deduplication-id "${{ github.run_id }}-success"

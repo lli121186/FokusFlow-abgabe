@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FokusFlow</string>
+    <string name="app_description">Produktivitäts- und Fokussierungsverfolgung</string>
+    
+    <!-- Screens -->
+    <string name="today_overview">Heutige Übersicht</string>
+    <string name="goals">Ziele</string>
+    <string name="reflections">Reflexionen</string>
+    <string name="notifications">Benachrichtigungen</string>
+    
+    <!-- Goals -->
+    <string name="daily_goals">Tagesziele</string>
+    <string name="add_goal">Ziel hinzufügen</string>
+    <string name="new_goal">Neues Ziel</string>
+    <string name="goal_description">Zielbeschreibung</string>
+    <string name="no_goals">Keine Ziele für heute. Fügen Sie eines hinzu!</string>
+    <string name="goal_completed">Ziel abgeschlossen</string>
+    <string name="rate_goal">Ziel bewerten</string>
+    <string name="reflect_on_goal">Über Ziel reflektieren</string>
+    
+    <!-- Focus Blocks -->
+    <string name="current_focus">Aktueller Fokusblock</string>
+    <string name="focus_duration">Dauer: %d Minuten</string>
+    <string name="focus_level">Fokusstufe: %d/10</string>
+    
+    <!-- Reflections -->
+    <string name="reflections_title">Reflexionen</string>
+    <string name="add_reflection">Reflexion hinzufügen</string>
+    <string name="day_rating">Tagesbewertung: %.1f/10</string>
+    <string name="no_reflections">Noch keine Reflexionen. Fügen Sie eine hinzu!</string>
+    <string name="reflection_rating">Bewertung</string>
+    <string name="reflection_note">Notiz</string>
+    
+    <!-- Common -->
+    <string name="save">Speichern</string>
+    <string name="add">Hinzufügen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="close">Schließen</string>
+    <string name="delete">Löschen</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="loading">Wird geladen...</string>
+    <string name="error">Fehler</string>
+    <string name="retry">Erneut versuchen</string>
+</resources>

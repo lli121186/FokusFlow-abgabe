@@ -1,0 +1,197 @@
+<div class="today-container">
+  <!-- Header -->
+  <header class="today-header">
+    <div class="today-greeting">
+      <div class="today-greeting-text">
+        <h1>{{ greeting }} {{ userName }} 👋</h1>
+        <p class="today-date">{{ dateLabel }}</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="today-main">
+    <!-- Linke Spalte: Tagesziele + aktueller Fokusblock -->
+    <section class="today-left">
+      <!-- Tagesziele -->
+      <section class="card goals-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <h2 style="margin:0">🎯 {{ 'GOALS.DAILY_GOALS' | translate }}</h2>
+          <button class="secondary-btn" (click)="showAddGoalModal = true">{{ 'TODAY.ADD_GOAL' | translate }}</button>
+        </div>
+        <ul class="goal-list">
+          <li
+            *ngFor="let goal of dayGoals"
+            class="goal-item"
+            [class.goal-completed]="goal.completed"
+          >
+            <div style="display:flex;align-items:center;gap:0.5rem;flex:1">
+              <input
+                type="checkbox"
+                [checked]="goal.completed"
+                (click)="toggleGoal(goal)"
+              />
+              <span style="flex:1">{{ goal.title }}</span>
+              <span *ngIf="goal.score" class="goal-score">⭐ {{ goal.score }}/10</span>
+            </div>
+            <div style="display:flex;gap:0.3rem">
+              <button class="icon-btn" (click)="openGoalReflection(goal)" [title]="'TODAY.REFLECT' | translate">💭</button>
+              <button class="icon-btn" (click)="scoreGoal(goal)" [title]="'TODAY.RATE' | translate">⭐</button>
+            </div>
+          </li>
+        </ul>
+        <!-- simple modal for adding goal -->
+        <div *ngIf="showAddGoalModal" class="modal-backdrop">
+          <div class="modal-card">
+            <h3 style="margin:0 0 8px 0">{{ 'TODAY.NEW_GOAL' | translate }}</h3>
+            <input [(ngModel)]="newGoalTitle" [placeholder]="'TODAY.GOAL_DESCRIPTION' | translate" style="width:100%;padding:8px;border-radius:6px;border:1px solid #e5e7eb;margin-bottom:8px" />
+            <div style="display:flex;gap:0.5rem;justify-content:flex-end">
+              <button class="secondary-btn" (click)="cancelAddGoal()">{{ 'COMMON.CANCEL' | translate }}</button>
+              <button class="primary-btn" (click)="submitAddGoal()">{{ 'TODAY.ADD' | translate }}</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal für Goal-Bewertung -->
+        <div *ngIf="showScoreGoalModal" class="modal-backdrop">
+          <div class="modal-card">
+            <h3 style="margin:0 0 8px 0">{{ 'TODAY.RATE_GOAL' | translate }}: {{ selectedGoal?.title }}</h3>
+            <label style="font-weight:600">{{ 'COMMON.SCORE' | translate }} (1-10)</label>
+            <input type="range" min="1" max="10" [(ngModel)]="goalScoreValue" name="goalScore" />
+            <div style="font-size:0.95rem;color:#374151;margin-bottom:1rem">{{ 'COMMON.VALUE' | translate }}: <strong>{{ goalScoreValue }}</strong></div>
+            <div style="display:flex;gap:0.5rem;justify-content:flex-end">
+              <button class="secondary-btn" (click)="cancelScoreGoal()">{{ 'COMMON.CANCEL' | translate }}</button>
+              <button class="primary-btn" (click)="submitScoreGoal()">{{ 'COMMON.SAVE' | translate }}</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal für Goal-Reflexion -->
+        <div *ngIf="showGoalReflectionModal" class="modal-backdrop">
+          <div class="modal-card">
+            <h3 style="margin:0 0 8px 0">{{ 'TODAY.REFLECTION' | translate }}: {{ selectedGoal?.title }}</h3>
+            <label style="font-weight:600">{{ 'COMMON.SCORE' | translate }}</label>
+            <input type="range" min="1" max="10" [(ngModel)]="goalReflectionScore" name="goalReflectionScore" />
+            <div style="font-size:0.95rem;color:#374151">{{ 'COMMON.VALUE' | translate }}: <strong>{{ goalReflectionScore }}</strong></div>
+            <label style="font-weight:600;margin-top:0.5rem">{{ 'TODAY.NOTE' | translate }}</label>
+            <textarea [(ngModel)]="goalReflectionNote" name="goalReflectionNote" rows="3" [placeholder]="'TODAY.NOTE_PLACEHOLDER' | translate" style="padding:8px;border-radius:8px;border:1px solid #e5e7eb;width:100%"></textarea>
+            <div style="display:flex;gap:0.5rem;margin-top:0.5rem;justify-content:flex-end">
+              <button class="secondary-btn" (click)="cancelGoalReflection()">{{ 'COMMON.CANCEL' | translate }}</button>
+              <button class="primary-btn" (click)="submitGoalReflection()">{{ 'COMMON.SAVE' | translate }}</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aktueller Fokusblock -->
+      <section class="card focus-card">
+        <h2>🟦 {{ 'TODAY.CURRENT_FOCUS' | translate }}</h2>
+        <div *ngIf="currentFocusBlock; else noCurrent" class="focus-block" [ngStyle]="{ 'background-color': (currentFocusBlock.color || '#fff'), color: getTextColor(currentFocusBlock.color || '#000'), 'border-radius': '12px' }">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.5rem">
+            <span class="focus-time" style="font-weight:700;">{{ currentFocusBlock.startAt | date:'HH:mm' }} – {{ currentFocusBlock.endAt | date:'HH:mm' }}</span>
+            <span [ngStyle]="{ 'color': getStatusColor(currentFocusBlock.status), 'font-weight': '700', 'font-size': '0.875rem', 'white-space': 'nowrap' }">
+              {{ getStatusText(currentFocusBlock.status) }}
+            </span>
+          </div>
+          <div style="flex:1">
+            <div class="focus-title">
+              {{ currentFocusBlock.goal }}
+            </div>
+            <div *ngIf="currentFocusBlock.description" style="font-size:0.875rem;margin-top:0.25rem;opacity:0.8">
+              {{ currentFocusBlock.description }}
+            </div>
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:1rem">
+            <button 
+              *ngIf="currentFocusBlock.status === 'PLANNED' || currentFocusBlock.status === 'MISSED'" 
+              class="primary-btn" 
+              (click)="startCurrentFocusBlock()"
+              style="flex:1">
+              ▶️ {{ 'TODAY.START' | translate }}
+            </button>
+            <button 
+              *ngIf="currentFocusBlock.status === 'STARTED'" 
+              class="primary-btn" 
+              (click)="finishCurrentFocusBlock()"
+              style="flex:1;background-color:#10b981">
+              ✅ {{ 'TODAY.FINISH' | translate }}
+            </button>
+            <span 
+              *ngIf="currentFocusBlock.status === 'FINISHED'" 
+              style="flex:1;text-align:center;padding:0.6rem;border-radius:10px;background:#2563eb;color:#ffffff;font-weight:700;letter-spacing:0.02em;box-shadow:0 6px 14px rgba(37,99,235,0.25)">
+              ✅ {{ 'TODAY.COMPLETED' | translate }}
+            </span>
+          </div>
+        </div>
+        <ng-template #noCurrent>
+          <div class="muted">{{ 'TODAY.NO_FOCUS' | translate }}</div>
+        </ng-template>
+      </section>
+    </section>
+
+    <!-- Rechte Spalte: Tagesübersicht -->
+    <section class="today-right">
+      <section class="card timeline-card">
+        <h2>🗓 {{ 'TODAY.OVERVIEW' | translate }}</h2>
+        <ul class="timeline-list">
+          <li *ngFor="let entry of dayTimeline" class="timeline-item">
+            <span class="timeline-time">{{ entry.time }}</span>
+            <span class="timeline-separator">–</span>
+            <span class="timeline-label">
+              {{ entry.label || '' }}
+            </span>
+          </li>
+        </ul>
+      </section>
+        <section class="card reflections-card" style="margin-top:1rem">
+            <h2>📝 {{ 'REFLECTIONS.TITLE' | translate }}</h2>
+            <div class="day-review" style="margin-bottom:0.75rem">
+              <strong>{{ 'TODAY.DAY_REVIEW' | translate }}:</strong>
+              <span *ngIf="dayReview.count; else noReview">Ø {{ dayReview.average ?? '—' }} • {{ dayReview.count }} {{ 'TODAY.REFLECTION_COUNT' | translate }}</span>
+              <ng-template #noReview><span class="muted">{{ 'REFLECTIONS.NO_REFLECTIONS' | translate }}</span></ng-template>
+            </div>
+
+            <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.5rem">
+              <button class="secondary-btn" (click)="showReflectionForm = !showReflectionForm">{{ showReflectionForm ? ('TODAY.HIDE_FORM' | translate) : ('TODAY.NEW_REFLECTION' | translate) }}</button>
+              <div style="color:#6b7280;font-size:0.95rem">&nbsp;({{ todaysReflections?.length || 0 }} {{ 'COMMON.TODAY' | translate }})</div>
+            </div>
+
+            <form *ngIf="showReflectionForm" (ngSubmit)="submitReflection()" style="margin-bottom:0.75rem;display:flex;flex-direction:column;gap:0.5rem">
+              <label style="font-weight:600">{{ 'COMMON.SCORE' | translate }}</label>
+              <input type="range" min="0" max="10" [(ngModel)]="reflectionScore" name="reflectionScore" />
+              <div style="font-size:0.95rem;color:#374151">{{ 'COMMON.VALUE' | translate }}: <strong>{{ reflectionScore }}</strong></div>
+              <label style="font-weight:600">{{ 'TODAY.NOTE' | translate }}</label>
+              <textarea [(ngModel)]="reflectionNote" name="reflectionNote" rows="3" [placeholder]="'TODAY.NOTE_PLACEHOLDER' | translate" style="padding:8px;border-radius:8px;border:1px solid #e5e7eb"></textarea>
+              <div style="display:flex;gap:0.5rem">
+                <button type="submit" class="primary-btn" [disabled]="!currentFocusBlock">{{ 'COMMON.SAVE' | translate }}</button>
+                <button type="button" class="secondary-btn" (click)="showReflectionForm=false">{{ 'COMMON.CANCEL' | translate }}</button>
+              </div>
+              <div *ngIf="!currentFocusBlock" style="color:#b91c1c;font-size:0.9rem">{{ 'TODAY.SELECT_FOCUS_HINT' | translate }}</div>
+            </form>
+
+            <div *ngIf="todaysReflections?.length; else noRefsToday">
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.5rem">
+              <li *ngFor="let r of todaysReflections" style="padding:0.5rem;border-radius:6px;border:1px solid #e5e7eb;background:#fff">
+                <div style="font-weight:600">{{ 'COMMON.SCORE' | translate }}: {{ r.score ?? '—' }}</div>
+                <div style="color:#374151">{{ r.note }}</div>
+                <div style="font-size:0.85rem;color:#6b7280;margin-top:4px">{{ formatDateTime(r.createdAt) }}</div>
+                <div *ngIf="r.workspaceId" style="font-size:0.8rem;color:#4b5563;margin-top:2px">
+                  Workspace: <strong>{{ r.workspaceId }}</strong>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <ng-template #noRefsToday>
+            <p class="muted">{{ 'REFLECTIONS.NO_REFLECTIONS_TODAY' | translate }}</p>
+          </ng-template>
+        </section>
+    </section>
+  </main>
+
+  <!-- Aktionen -->
+  <footer class="today-footer">
+    <button class="secondary-btn" (click)="addFocusBlock()">{{ 'TODAY.ADD_FOCUS' | translate }}</button>
+    <button class="secondary-btn" (click)="addGoal()">{{ 'TODAY.ADD_GOAL_BTN' | translate }}</button>
+    <button class="secondary-btn" (click)="openWeekView()">{{ 'TODAY.WEEK_VIEW' | translate }}</button>
+  </footer>
+</div>

@@ -1,0 +1,30 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: planner-service
+  datasource:
+    url: jdbc:postgresql://postgres:5432/fokusflow
+    username: fokus
+    password: fokus
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info

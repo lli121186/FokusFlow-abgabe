@@ -1,0 +1,38 @@
+<div class="auth-card">
+  <div class="auth-header">
+    <h1>FokusFlow</h1>
+    <button class="link-btn" type="button" routerLink="/login">{{ 'REGISTER.LOGIN' | translate }}</button>
+  </div>
+
+  <h2>{{ 'REGISTER.TITLE' | translate }}</h2>
+
+  <form (ngSubmit)="submit()">
+    <label>
+      <span>{{ 'REGISTER.USERNAME' | translate }}</span>
+      <input [(ngModel)]="username" name="username" [placeholder]="'REGISTER.USERNAME' | translate" />
+    </label>
+
+    <label>
+      <span>{{ 'REGISTER.EMAIL' | translate }}</span>
+      <input [(ngModel)]="email" name="email" type="email" placeholder="you@example.com" />
+    </label>
+
+    <label>
+      <span>{{ 'REGISTER.PASSWORD' | translate }}</span>
+      <input [(ngModel)]="password" name="password" type="password" />
+    </label>
+
+    <label>
+      <span>{{ 'REGISTER.REPEAT_PASSWORD' | translate }}</span>
+      <input [(ngModel)]="repeatPassword" name="repeatPassword" type="password" />
+    </label>
+
+    <div *ngIf="error" class="auth-error">
+      {{ error }}
+    </div>
+
+    <button class="primary-btn" type="submit">
+      {{ 'REGISTER.SUBMIT' | translate }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,155 @@
+<div class="preferences-container">
+  <div class="preferences-card">
+    <div class="card-header">
+      <h2>⚙️ {{ 'PREFERENCES.TITLE' | translate }}</h2>
+      <p class="card-subtitle">{{ 'PREFERENCES.SUBTITLE' | translate }}</p>
+    </div>
+    
+    <form (ngSubmit)="save()" class="preferences-form">
+      <!-- Benutzerprofil Sektion -->
+      <section class="form-section">
+        <h3 class="section-title">👤 {{ 'PREFERENCES.PROFILE.TITLE' | translate }}</h3>
+        <div class="form-group">
+          <label class="form-label" for="userName">{{ 'PREFERENCES.PROFILE.NAME' | translate }}</label>
+          <input 
+            id="userName" 
+            class="form-input" 
+            [(ngModel)]="model.name" 
+            name="name" 
+            [placeholder]="'PREFERENCES.PROFILE.NAME_PLACEHOLDER' | translate"
+            autocomplete="name"
+          >
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="userEmail">{{ 'PREFERENCES.PROFILE.EMAIL' | translate }}</label>
+          <input 
+            id="userEmail" 
+            class="form-input" 
+            type="email"
+            [(ngModel)]="model.email" 
+            name="email" 
+            [placeholder]="'PREFERENCES.PROFILE.EMAIL_PLACEHOLDER' | translate"
+            autocomplete="email"
+          >
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="userPhone">{{ 'PREFERENCES.PROFILE.PHONE' | translate }}</label>
+          <input 
+            id="userPhone" 
+            class="form-input" 
+            type="tel"
+            [(ngModel)]="model.phoneNumber" 
+            name="phoneNumber" 
+            [placeholder]="'PREFERENCES.PROFILE.PHONE_PLACEHOLDER' | translate"
+            autocomplete="tel"
+          >
+          <small class="form-hint">{{ 'PREFERENCES.PROFILE.PHONE_HINT' | translate }}</small>
+        </div>
+      </section>
+
+      <!-- Benachrichtigungen Sektion -->
+      <section class="form-section">
+        <h3 class="section-title">🔔 {{ 'PREFERENCES.NOTIFICATIONS.TITLE' | translate }}</h3>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [(ngModel)]="model.notifications.email" 
+              name="notify_email"
+              class="checkbox-input"
+            >
+            <span class="checkbox-text">
+              <strong>{{ 'PREFERENCES.NOTIFICATIONS.EMAIL' | translate }}</strong>
+              <small>{{ 'PREFERENCES.NOTIFICATIONS.EMAIL_DESC' | translate }}</small>
+            </span>
+          </label>
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [(ngModel)]="model.notifications.push" 
+              name="notify_push"
+              class="checkbox-input"
+            >
+            <span class="checkbox-text">
+              <strong>{{ 'PREFERENCES.NOTIFICATIONS.PUSH' | translate }}</strong>
+              <small>{{ 'PREFERENCES.NOTIFICATIONS.PUSH_DESC' | translate }}</small>
+            </span>
+          </label>
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [(ngModel)]="model.notifications.sms" 
+              name="notify_sms"
+              class="checkbox-input"
+            >
+            <span class="checkbox-text">
+              <strong>{{ 'PREFERENCES.NOTIFICATIONS.SMS' | translate }}</strong>
+              <small>{{ 'PREFERENCES.NOTIFICATIONS.SMS_DESC' | translate }}</small>
+            </span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="notifyEmail">{{ 'PREFERENCES.NOTIFICATIONS.NOTIFICATION_EMAIL' | translate }}</label>
+          <input 
+            id="notifyEmail" 
+            class="form-input" 
+            type="email"
+            [(ngModel)]="model.notifyEmail" 
+            name="notifyEmail" 
+            [placeholder]="'PREFERENCES.NOTIFICATIONS.NOTIFICATION_EMAIL_PLACEHOLDER' | translate"
+          >
+          <small class="form-hint">{{ 'PREFERENCES.NOTIFICATIONS.NOTIFICATION_EMAIL_HINT' | translate }}</small>
+        </div>
+      </section>
+
+      <!-- Passwort ändern -->
+      <section class="form-section">
+        <h3 class="section-title">🔒 {{ 'PREFERENCES.PASSWORD.TITLE' | translate }}</h3>
+        <div class="form-group">
+          <label class="form-label" for="currentPassword">{{ 'PREFERENCES.PASSWORD.CURRENT' | translate }}</label>
+          <input 
+            id="currentPassword" 
+            class="form-input" 
+            type="password"
+            [(ngModel)]="passwordModel.currentPassword" 
+            name="currentPassword" 
+            placeholder="••••••••"
+            autocomplete="current-password"
+          >
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newPassword">{{ 'PREFERENCES.PASSWORD.NEW' | translate }}</label>
+          <input 
+            id="newPassword" 
+            class="form-input" 
+            type="password"
+            [(ngModel)]="passwordModel.newPassword" 
+            name="newPassword" 
+            placeholder="••••••••"
+            autocomplete="new-password"
+          >
+          <small class="form-hint">{{ 'PREFERENCES.PASSWORD.MIN_LENGTH' | translate }}</small>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">{{ 'PREFERENCES.PASSWORD.CONFIRM' | translate }}</label>
+          <input 
+            id="confirmPassword" 
+            class="form-input" 
+            type="password"
+            [(ngModel)]="passwordModel.confirmPassword" 
+            name="confirmPassword" 
+            placeholder="••••••••"
+            autocomplete="new-password"
+          >
+        </div>
+        <button type="button" class="btn-secondary" (click)="changePassword()" style="margin-top: 0.5rem">
+          🔑 {{ 'PREFERENCES.PASSWORD.CHANGE_BUTTON' | translate }}
+        </button>
+      </section>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">💾 {{ 'PREFERENCES.SAVE_BUTTON' | translate }}</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+# IDE settings
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Node / frontend
+node_modules/
+**/node_modules/
+frontend/dist/
+frontend/.angular/cache/
+
+# Java / Maven / Gradle
+**/target/
+**/.gradle/
+**/build/
+
+# Logs and temp
+logs/
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+local.properties
+
+# Tooling caches
+.npm/
+.pnpm-store/
+.yarn/
+.yarn/cache/
+
+# Large archive files (exceed GitHub 100 MB limit)
+*.7z
+*.zip
+*.tar.gz

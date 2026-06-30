@@ -1,0 +1,224 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "CALENDAR": "Kalender",
+    "GOALS": "Ziele",
+    "SETTINGS": "Einstellungen"
+  },
+  "TOPBAR": {
+    "NOTIFICATIONS": "Benachrichtigungen"
+  },
+  "APP": {
+    "TITLE": {
+      "HOME": "Home",
+      "FOCUS": "Kalender",
+      "REFLECTIONS": "Ziele",
+      "PREFERENCES": "Einstellungen",
+      "ANALYTICS": "Analytics"
+    },
+    "SUBTITLE": {
+      "HOME": "Woche, Tagesziele und aktueller Fokusblock",
+      "FOCUS": "Plane deinen Tag und deine Fokusblöcke",
+      "REFLECTIONS": "Definiere Tagesziele und reflektiere deinen Fortschritt",
+      "PREFERENCES": "Profil bearbeiten und Benachrichtigungen verwalten",
+      "ANALYTICS": "Überblick über Fokuszeit und Zielerreichung"
+    }
+  },
+  "NOTIF": {
+    "TITLE": "Benachrichtigungen",
+    "CLOSE": "Schliessen",
+    "SETTINGS": "Einstellungen"
+  },
+  "SIDEBAR": {
+    "LOGOUT": "Abmelden",
+    "SETTINGS": "Einstellungen"
+  },
+  "GOALS": {
+    "TITLE": "Tagesziele",
+    "NEW": "Neues Ziel",
+    "ADD_NEW": "+ Neues Ziel",
+    "DAILY_GOALS": "Tagesziele",
+    "NO_GOALS": "Keine Tagesziele",
+    "NO_FOCUS_BLOCKS": "Keine Fokusblöcke vorhanden",
+    "NO_FOCUS_BLOCKS_DATE": "Keine Fokusblöcke für dieses Datum"
+  },
+  "REFLECTIONS": {
+    "TITLE": "Reflektionen",
+    "NO_REFLECTIONS": "Keine Reflektionen",
+    "NO_REFLECTIONS_TODAY": "Keine Reflektionen für heute",
+    "NO_REFLECTIONS_FOUND": "Keine Reflektionen gefunden",
+    "NO_REFLECTIONS_DAY": "Keine Reflektionen für diesen Tag",
+    "NO_NOTE": "— Keine Notiz —",
+    "FOCUS_BLOCKS_ON": "Fokusblöcke am {{date}}",
+    "GOALS_PER_FOCUS_BLOCK": "Ziele pro Fokusblock",
+    "FOCUS_BLOCK": "Fokusblock:",
+    "GOAL_LABEL": "Ziel:",
+    "GOALS_LABEL": "Ziele:"
+  },
+  "COMMON": {
+    "SHOW_MORE": "Mehr anzeigen",
+    "SHOW_LESS": "Weniger anzeigen",
+    "CLOSE": "Schliessen",
+    "DAY_DETAILS": "Tages-Details",
+    "CANCEL": "Abbrechen",
+    "SAVE": "Speichern",
+    "CREATE": "Erstellen",
+    "SCORE": "Score",
+    "VALUE": "Wert",
+    "TODAY": "heute"
+  },
+  "PREFERENCES": {
+    "TITLE": "Einstellungen",
+    "SUBTITLE": "Verwalte deine persönlichen Präferenzen und Benachrichtigungseinstellungen",
+    "PROFILE": {
+      "TITLE": "Benutzerprofil",
+      "NAME": "Name",
+      "NAME_PLACEHOLDER": "Dein Name",
+      "EMAIL": "E-Mail",
+      "EMAIL_PLACEHOLDER": "deine@email.com",
+      "PHONE": "Handynummer",
+      "PHONE_PLACEHOLDER": "+41 79 123 45 67",
+      "PHONE_HINT": "Im internationalen Format (z.B. +41 79 123 45 67)"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Benachrichtigungen",
+      "EMAIL": "E-Mail-Benachrichtigungen",
+      "EMAIL_DESC": "Erhalte Benachrichtigungen per E-Mail",
+      "PUSH": "Push-Benachrichtigungen",
+      "PUSH_DESC": "Erhalte Browser-Benachrichtigungen",
+      "SMS": "SMS-Benachrichtigungen",
+      "SMS_DESC": "Erhalte wichtige Benachrichtigungen per SMS",
+      "NOTIFICATION_EMAIL": "Benachrichtigungs-E-Mail",
+      "NOTIFICATION_EMAIL_PLACEHOLDER": "benachrichtigung@email.com",
+      "NOTIFICATION_EMAIL_HINT": "E-Mail-Adresse für Benachrichtigungen (falls abweichend)"
+    },
+    "PASSWORD": {
+      "TITLE": "Passwort ändern",
+      "CURRENT": "Aktuelles Passwort",
+      "NEW": "Neues Passwort",
+      "CONFIRM": "Neues Passwort bestätigen",
+        "MIN_LENGTH": "Mindestens 6 Zeichen",
+      "CHANGE_BUTTON": "Passwort ändern"
+    },
+    "SAVE_BUTTON": "Speichern"
+  },
+  "TODAY": {
+    "GREETING_MORNING": "Guten Morgen",
+    "GREETING_AFTERNOON": "Guten Tag",
+    "GREETING_EVENING": "Guten Abend",
+    "NEW_GOAL": "Neues Tagesziel",
+    "ADD_GOAL": "+ Neues Tagesziel",
+    "GOAL_DESCRIPTION": "Zielbeschreibung",
+    "RATE_GOAL": "Ziel bewerten",
+    "RATE": "Bewerten",
+      "REFLECT": "Reflektieren",
+      "ADD": "Hinzufügen",
+      "REFLECTION": "Reflexion",
+      "NOTE": "Notiz",
+      "NOTE_PLACEHOLDER": "Kurze Notiz...",
+      "START": "STARTEN",
+      "FINISH": "Abschließen",
+      "COMPLETED": "Abgeschlossen",
+      "OVERVIEW": "Tagesübersicht",
+    "DAY_REVIEW": "Tages-Review",
+    "REFLECTION_COUNT": "Reflektion(en)",
+    "NEW_REFLECTION": "Neue Reflexion",
+    "HIDE_FORM": "Formular verbergen",
+    "CURRENT_FOCUS": "Aktueller Fokusblock",
+    "NO_FOCUS": "Kein aktiver Fokusblock",
+    "SELECT_FOCUS_HINT": "Zum Erstellen einer Reflektion bitte zuerst einen Fokusblock auswählen/anwählen.",
+    "ADD_FOCUS": "+ Fokusblock",
+    "ADD_GOAL_BTN": "+ Tagesziel",
+    "WEEK_VIEW": "Wochenansicht"
+  },
+  "LOGIN": {
+    "USERNAME": "Username",
+    "PASSWORD": "Passwort",
+    "LOGIN_BUTTON": "Anmelden",
+    "REGISTER": "Registrieren"
+  },
+  "REGISTER": {
+    "TITLE": "Registrieren",
+    "USERNAME": "Benutzername",
+    "EMAIL": "E-Mail",
+    "PASSWORD": "Passwort",
+    "REPEAT_PASSWORD": "Passwort wiederholen",
+    "SUBMIT": "Registrieren",
+    "LOGIN": "Anmelden"
+  },
+  "ANALYTICS": {
+    "OVERVIEW": "Analytics Übersicht",
+    "FROM": "Von",
+    "TO": "Bis",
+    "FETCH": "Abrufen",
+    "DAY": "Tag",
+    "FOCUS_MINUTES": "Focus Minuten",
+    "BLOCKS": "Blöcke",
+    "AVG_SCORE": "Ø Score"
+  },
+  "WORKSPACE": {
+    "CHIP_LABEL": "Bereich",
+    "MODAL_TITLE": "Bereich wechseln",
+    "MODAL_SUBTITLE": "Wähle oder erstelle einen Bereich",
+    "LIST_TITLE": "Verfügbare Bereiche",
+    "NO_WORKSPACES": "Keine Bereiche vorhanden.",
+    "ACTIVE": "Aktiv",
+    "CREATE_SECTION": "Neuen Bereich erstellen",
+    "NAME_LABEL": "Bereichsname",
+    "NAME_PLACEHOLDER": "Bereichsnamen eingeben",
+    "KIND_LABEL": "Typ",
+    "KIND_PERSONAL": "Persönlich",
+    "KIND_FAMILY": "Familie",
+    "KIND_TEAM": "Team",
+    "CREATE_BUTTON": "Bereich erstellen",
+    "CREATING_BUTTON": "Wird erstellt…",
+    "CLOSE_BUTTON": "Schliessen",
+    "NAME_REQUIRED": "Name erforderlich",
+    "ERROR": "Fehler beim Erstellen des Bereichs",
+    "LOADING": "Bereiche werden geladen…",
+    "INVITE_LABEL": "Benutzer per E-Mail einladen",
+    "INVITE_PLACEHOLDER": "E-Mail(s) eingeben – mehrere durch Komma",
+    "INVITE_HINT": "Mehrere E-Mails mit Komma oder Leerzeichen trennen.",
+    "INVITE_BUTTON": "Einladen",
+    "INVITING_BUTTON": "Einladungen werden gesendet…",
+    "INVITE_REQUIRED": "Mindestens eine gültige E-Mail erforderlich"
+  },
+  "FOCUS": {
+    "NEW_TITLE": "Neuer Fokusblock",
+    "EDIT_TITLE": "Fokusblock bearbeiten",
+    "LABEL": {
+      "GOAL": "Ziel",
+      "START_DATE": "Start Datum",
+      "END_DATE": "Ende Datum",
+      "DESCRIPTION": "Beschreibung",
+      "CHECKUP_DATE": "Checkup Datum"
+    },
+    "PLACEHOLDER": {
+      "GOAL": "Kurzbeschreibung",
+      "DESCRIPTION": "Wann Checkup? Zusatzinfos",
+      "REFLECTION": "Kurze Reflexion"
+    },
+    "EXTRAGOALS": {
+      "TITLE": "Weitere Ziele"
+    },
+    "EXTRA": {
+      "TITLE": "Zusätzliches Ziel",
+      "REMOVE": "Entfernen"
+    },
+    "ADD_EXTRA": "Weiteres Ziel hinzufügen",
+    "COLOR": "Farbe",
+    "ACTION": {
+      "CANCEL": "Abbrechen",
+      "SAVE": "Speichern",
+      "CREATE": "Erstellen",
+      "DELETE": "Löschen"
+    },
+    "REFLECTION": {
+      "TITLE": "Reflexion hinzufügen",
+      "SCORE": "Score (1-10)",
+      "NOTE": "Notiz",
+      "SAVE": "Reflexion speichern",
+      "NO_EXISTING": "Keine bisherigen Reflexionen"
+    }
+  }
+}

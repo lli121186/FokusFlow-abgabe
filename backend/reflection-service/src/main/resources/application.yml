@@ -1,0 +1,38 @@
+server:
+  port: 8085
+  # Respect X-Forwarded-* headers so redirects and absolute URLs are built
+  # using the original request scheme/host as seen by the gateway/proxy.
+  forward-headers-strategy: native
+  use-forward-headers: true
+spring:
+  application:
+    name: reflection-service
+  datasource:
+    url: jdbc:postgresql://postgres:5432/fokusflow
+    username: fokus
+    password: fokus
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.trusted.packages: "*"
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info

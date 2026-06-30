@@ -1,0 +1,110 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 30000
+        response-timeout: 60s
+      routes:
+        # Auth routes - MUST be first for proper matching
+        - id: auth-legacy
+          uri: http://auth-service:8081
+          predicates:
+            - Path=/auth/**
+          filters:
+            - RewriteResponseHeader=Location, ^http://auth-service:8081, ""
+        - id: auth-v1
+          uri: http://auth-service:8081
+          predicates:
+            - Path=/api/v1/auth/**
+          filters:
+            - RewritePath=/api/v1/auth/(?<segment>.*), /auth/${segment}
+            - RewriteResponseHeader=Location, ^http://auth-service:8081, ""
+        - id: auth-v0
+          uri: http://auth-service:8081
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - RewritePath=/api/auth/(?<segment>.*), /auth/${segment}
+            - RewriteResponseHeader=Location, ^http://auth-service:8081, ""
+        - id: planner-goals
+          uri: http://planner-service:8082
+          predicates:
+            - Path=/api/v1/goals/**
+          filters:
+            - RewriteResponseHeader=Location, ^http://planner-service:8082, ""
+        - id: planner
+          uri: http://planner-service:8082
+          predicates:
+            - Path=/planner/api/v1/plans/**,/api/v1/plans/**
+          filters:
+            - RewriteResponseHeader=Location, ^http://planner-service:8082, ""
+            - RewritePath=/planner/(?<segment>.*), /$\{segment}
+        - id: planner-login
+          uri: http://planner-service:8082
+          predicates:
+            - Path=/login, /login/**
+          filters:
+            - RewriteResponseHeader=Location, ^http://planner-service:8083, ""
+        - id: focus-legacy
+          uri: http://focus-service:8084
+          predicates:
+            - Path=/focus/api/v1/focus-blocks/**,/focus/api/v1/focus-blocks,/api/v1/focus-blocks/**
+          filters:
+            - RewritePath=/focus/(?<segment>.*), /$\{segment}
+        - id: focus
+          uri: http://focus-service:8084
+          predicates:
+            - Path=/api/v1/focus-blocks/**
+        - id: reflection-legacy
+          uri: http://reflection-service:8085
+          predicates:
+            - Path=/reflection/api/v1/reflections/**
+          filters:
+            - RewritePath=/reflection/(?<segment>.*), /$\{segment}
+            - RewriteResponseHeader=Location, ^http://reflection-service:8085, ""
+        - id: reflection
+          uri: http://reflection-service:8085
+          predicates:
+            - Path=/api/v1/reflections/**
+          filters:
+            - RewriteResponseHeader=Location, ^http://reflection-service:8085, ""
+        - id: preferences
+          uri: http://preferences-service:8086
+          predicates:
+            - Path=/api/v1/preferences/**
+          filters:
+            - RewriteResponseHeader=Location, ^http://preferences-service:8086, ""
+        - id: analytics-legacy
+          uri: http://analytics-service:8087
+          predicates:
+            - Path=/analytics/api/v1/analytics/**
+          filters:
+            - RewritePath=/analytics/(?<segment>.*), /$\{segment}
+            - RewriteResponseHeader=Location, ^http://analytics-service:8087, ""
+        - id: analytics
+          uri: http://analytics-service:8087
+          predicates:
+            - Path=/api/v1/analytics/**
+          filters:
+            - RewriteResponseHeader=Location, ^http://analytics-service:8084, ""
+        - id: notification
+          uri: http://notification-service:8083
+          predicates:
+            - Path=/api/v1/notifications/**
+        - id: notification-preferences
+          uri: http://notification-service:8083
+          predicates:
+            - Path=/api/v1/notification-preferences/**
+
+      # globalcors removed — CORS is handled via Java config (CorsConfig)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,142 @@
+.modal-backdrop{
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.45);
+	z-index: 10000;
+}
+.modal {
+	position: fixed;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	max-width: 720px;
+	width: calc(100% - 48px);
+	max-height: calc(100vh - 80px);
+	overflow: auto;
+	padding: 16px;
+	background: #D9D9D9;
+	border-radius: 8px;
+	box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+	z-index: 10001;
+	color: #000000;
+}
+.modal input{display:block;width:100%;margin:8px 0;padding:8px}
+
+.modal button:not(.calendar-btn):not(.swatch):not(.delete-btn) {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #215E99;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.modal button:not(.calendar-btn):not(.swatch):not(.delete-btn):hover {
+  background: #1a4a7a;
+  box-shadow: 0 2px 8px rgba(33, 94, 153, 0.2);
+}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+
+.actions button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #000000;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.actions button:not(.delete-btn) {
+  background: #215E99;
+  color: #ffffff;
+  border-color: #215E99;
+}
+
+.actions button:not(.delete-btn):hover {
+  background: #1a4a7a;
+  box-shadow: 0 2px 8px rgba(33, 94, 153, 0.2);
+}
+
+.actions .delete-btn {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.actions .delete-btn:hover {
+  background: #b91c1c;
+}
+
+.extra-goal{border:1px solid #eee;padding:8px;margin-bottom:8px;border-radius:6px}
+.extra-actions{text-align:right;margin-top:6px}
+
+.extra-actions button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #dc2626;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.extra-actions button:hover {
+  background: #b91c1c;
+}
+
+.reflection{margin-top:12px;border-top:1px solid #eee;padding-top:8px}
+.reflection-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+
+.reflection-actions button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #215E99;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.reflection-actions button:hover {
+  background: #1a4a7a;
+  box-shadow: 0 2px 8px rgba(33, 94, 153, 0.2);
+}
+
+
+.date-row{display:flex;align-items:stretch;gap:8px;margin-bottom:8px}
+.date-row input[type="date"]{flex:1;min-width:140px}
+.time-selects{display:flex;gap:8px;flex:1}
+.time-selects select{flex:1}
+.date-row select{
+  padding:8px;
+  border:1px solid #e5e7eb;
+  border-radius:6px;
+  background:#fff;
+  font-size:14px;
+  color:#000 !important;
+  min-width:70px;
+}
+.checkup-saved{margin-top:12px;padding:8px;background:#f0f0f0;border-radius:6px}
+.extra-goals-section{margin-top:12px}
+.calendar-btn{background:#D9D9D9;border:1px solid #999999;border-radius:6px;padding:6px 8px;cursor:pointer;flex-shrink:0;transition:all 0.2s ease}
+.calendar-btn:hover{background:#cccccc}
+
+.color-row{display:flex;align-items:center;gap:12px;margin-top:6px}
+.color-input{width:44px;height:34px;padding:2px;border-radius:6px;border:1px solid #ddd}
+.palette{display:flex;gap:8px}
+.swatch{width:28px;height:28px;border-radius:6px;border:2px solid transparent;cursor:pointer;padding:0}
+.swatch:hover{transform:scale(1.05)}
+.swatch[aria-pressed="true"]{outline:2px solid #215E99}
+.color-label{font-size:12px;color:#333}
+
+/* keep actions visible if desired: uncomment to make the bar sticky */
+/* .actions { position: sticky; bottom: 0; background: #fff; padding-top: 8px; } */

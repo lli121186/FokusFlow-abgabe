@@ -1,0 +1,46 @@
+# Android build
+*.apk
+*.aar
+*.ap_
+*.aab
+*.ap
+
+# Build and output
+build/
+.gradle/
+local.properties
+*.iml
+
+# Google Services
+google-services.json
+
+# IDE specific files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Gradle
+gradle/wrapper/gradle-wrapper.jar
+gradle/wrapper/gradle.properties
+
+# Signing keys
+*.keystore
+*.jks
+*.p12
+
+# Environment files
+.env
+.env.local
+
+# Test coverage
+coverage/
+*.coverage
+
+# Lint results
+lint-results.xml
+
+# App signing
+release-signing.properties

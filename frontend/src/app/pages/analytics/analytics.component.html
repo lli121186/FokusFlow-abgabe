@@ -1,0 +1,26 @@
+<div class="card">
+  <h3>{{ 'ANALYTICS.OVERVIEW' | translate }}</h3>
+  <form class="row" (ngSubmit)="load()">
+    <input [(ngModel)]="from" name="from" type="date">
+    <input [(ngModel)]="to" name="to" type="date">
+    <button>{{ 'ANALYTICS.FETCH' | translate }}</button>
+  </form>
+  <table class="analytics-table">
+    <thead>
+      <tr>
+        <th>{{ 'ANALYTICS.DAY' | translate }}</th>
+        <th>{{ 'ANALYTICS.FOCUS_MINUTES' | translate }}</th>
+        <th>{{ 'ANALYTICS.BLOCKS' | translate }}</th>
+        <th>{{ 'ANALYTICS.AVG_SCORE' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of data$ | async">
+        <td>{{d.day}}</td>
+        <td>{{d.focusMinutes}}</td>
+        <td>{{d.blocksDone}}</td>
+        <td>{{d.avgScore ?? '-'}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

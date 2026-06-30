@@ -1,0 +1,184 @@
+<!-- Auth Layout (Login / Register) -->
+<ng-template #authLayout>
+  <!-- Use the router outlet for auth pages (login / register).
+       Previously a conditional <login-component> prevented any
+       route from rendering when the user wasn't logged in. -->
+  <div class="auth-shell">
+    <main class="auth-main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</ng-template>
+
+<!-- App Layout (after login) -->
+<div *ngIf="auth.isLoggedIn(); else authLayout" class="app-shell">
+  <!-- Sidebar navigation (left selection) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-dot"></span>
+      <span class="logo-text">FokusFlow</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-item"
+      >
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">{{ 'NAV.HOME' | translate }}</span>
+      </a>
+
+      <a routerLink="/focus" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">{{ 'NAV.CALENDAR' | translate }}</span>
+      </a>
+
+      <a routerLink="/reflections" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">{{ 'NAV.GOALS' | translate }}</span>
+      </a>
+
+      <a routerLink="/preferences" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">{{ 'NAV.SETTINGS' | translate }}</span>
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- Main content area -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="topbar-title">{{ currentTitle }}</h1>
+        <p class="topbar-subtitle" *ngIf="currentSubtitle">
+          {{ currentSubtitle }}
+        </p>
+      </div>
+      <div class="topbar-right">
+        <div class="workspace-chip" (click)="openWorkspaceModal()" aria-haspopup="true">
+          <div class="chip-dot"></div>
+          <div class="chip-text">
+            <div class="chip-label">{{ 'WORKSPACE.CHIP_LABEL' | translate }}</div>
+            <div class="chip-value">{{ (currentWorkspace$ | async)?.name || ('WORKSPACE.KIND_PERSONAL' | translate) }}</div>
+          </div>
+        </div>
+        <div class="notif-wrap" style="position:relative">
+          <button class="notif-btn" type="button" (click)="toggleNotificationsPanel()" style="position:relative">
+            <span *ngIf="(notifications.unreadCount$ | async) as unreadCount" 
+                  class="notif-badge"
+                  [textContent]="unreadCount > 99 ? '99+' : unreadCount">
+            </span>
+            🔔 {{ 'TOPBAR.NOTIFICATIONS' | translate }}
+          </button>
+        </div>
+        <div class="topbar-user">
+          <button class="topbar-user-pill" type="button" (click)="toggleUserMenu()" aria-haspopup="true" [attr.aria-expanded]="showUserMenu">
+            <span class="pill-avatar">{{ auth.getUserLabel().charAt(0).toUpperCase() }}</span>
+            <span class="pill-name">{{ auth.getUserLabel() }}</span>
+          </button>
+          <div class="user-dropdown" *ngIf="showUserMenu">
+            <a class="user-dropdown-item" routerLink="/preferences" (click)="showUserMenu=false">{{ 'SIDEBAR.SETTINGS' | translate }}</a>
+            <button class="user-dropdown-item" (click)="logoutAndClose()">{{ 'SIDEBAR.LOGOUT' | translate }}</button>
+          </div>
+        </div>
+        <div style="margin-left:12px;display:flex;align-items:center;gap:8px">
+          <select #langSelect aria-label="Language" [value]="currentLang" (change)="changeLang(langSelect.value)">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+            <option value="de">DE</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate($event)"></router-outlet>
+    </main>
+  </div>
+</div>
+
+<!-- Workspace Switch Modal -->
+<div class="workspace-overlay" *ngIf="showWorkspaceModal" (click)="closeWorkspaceModal()">
+  <div class="workspace-modal" (click)="$event.stopPropagation()">
+    <header class="workspace-modal-header">
+      <div>
+        <p class="ws-kicker">{{ 'WORKSPACE.MODAL_TITLE' | translate }}</p>
+        <h3>{{ 'WORKSPACE.MODAL_SUBTITLE' | translate }}</h3>
+      </div>
+      <button type="button" class="ws-close" (click)="closeWorkspaceModal()">×</button>
+    </header>
+
+    <div *ngIf="workspaceLoading" class="ws-loading">{{ 'WORKSPACE.LOADING' | translate }}</div>
+
+    <div *ngIf="!workspaceLoading && (workspaces$ | async) as workspaces" class="workspace-list">
+      <button
+        type="button"
+        class="workspace-row"
+        *ngFor="let ws of workspaces"
+        (click)="selectWorkspace(ws.id)"
+      >
+        <div class="ws-meta">
+          <div class="ws-name">{{ ws.name }}</div>
+          <div class="ws-kind">{{ ('WORKSPACE.KIND_' + (ws.kind | uppercase)) | translate }} · {{ ws.role }}</div>
+        </div>
+        <span class="ws-active" *ngIf="(currentWorkspace$ | async)?.id === ws.id">{{ 'WORKSPACE.ACTIVE' | translate }}</span>
+      </button>
+
+      <div class="ws-empty" *ngIf="!workspaces.length">{{ 'WORKSPACE.NO_WORKSPACES' | translate }}</div>
+    </div>
+
+    <div class="workspace-create">
+      <label class="ws-label">{{ 'WORKSPACE.NAME_LABEL' | translate }}</label>
+      <input
+        class="ws-input"
+        type="text"
+        [placeholder]="'WORKSPACE.NAME_PLACEHOLDER' | translate"
+        [(ngModel)]="newWorkspaceName"
+      />
+
+      <label class="ws-label">{{ 'WORKSPACE.KIND_LABEL' | translate }}</label>
+      <select class="ws-select" [(ngModel)]="newWorkspaceKind">
+        <option value="family">{{ 'WORKSPACE.KIND_FAMILY' | translate }}</option>
+        <option value="team">{{ 'WORKSPACE.KIND_TEAM' | translate }}</option>
+        <option value="personal">{{ 'WORKSPACE.KIND_PERSONAL' | translate }}</option>
+      </select>
+
+      <div class="ws-error" *ngIf="workspaceError">{{ workspaceError }}</div>
+
+      <button
+        type="button"
+        class="ws-primary"
+        [disabled]="workspaceSubmitting"
+        (click)="submitWorkspace()"
+      >
+        {{ (workspaceSubmitting ? 'WORKSPACE.CREATING_BUTTON' : 'WORKSPACE.CREATE_BUTTON') | translate }}
+      </button>
+    </div>
+
+    <div class="workspace-invite" style="margin-top:12px">
+      <label class="ws-label">{{ 'WORKSPACE.INVITE_LABEL' | translate }}</label>
+      <input
+        class="ws-input"
+        type="text"
+        [placeholder]="'WORKSPACE.INVITE_PLACEHOLDER' | translate"
+        [(ngModel)]="inviteEmails"
+      />
+      <div class="ws-hint">{{ 'WORKSPACE.INVITE_HINT' | translate }}</div>
+
+      <div class="ws-error" *ngIf="inviteError">{{ inviteError }}</div>
+      <button type="button" class="ws-primary" [disabled]="inviteSubmitting" (click)="submitInvites()">
+        {{ (inviteSubmitting ? 'WORKSPACE.INVITING_BUTTON' : 'WORKSPACE.INVITE_BUTTON') | translate }}
+      </button>
+    </div>
+
+    <div class="workspace-actions">
+      <button type="button" class="ws-secondary" (click)="closeWorkspaceModal()">{{ 'WORKSPACE.CLOSE_BUTTON' | translate }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Notifications Panel Component -->
+<app-notifications-panel></app-notifications-panel>

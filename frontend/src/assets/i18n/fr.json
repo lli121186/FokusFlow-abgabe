@@ -1,0 +1,216 @@
+{
+  "NAV": {
+    "HOME": "Accueil",
+    "CALENDAR": "Calendrier",
+    "GOALS": "Objectifs",
+    "SETTINGS": "Paramètres"
+  },
+  "TOPBAR": {
+    "NOTIFICATIONS": "Notifications"
+  },
+  "APP": {
+    "TITLE": {
+      "HOME": "Accueil",
+      "FOCUS": "Calendrier",
+      "REFLECTIONS": "Objectifs",
+      "PREFERENCES": "Paramètres",
+      "ANALYTICS": "Analyses"
+    },
+    "SUBTITLE": {
+      "HOME": "Vue hebdomadaire, objectifs quotidiens, bloc de concentration actuel",
+      "FOCUS": "Planifiez votre journée et vos blocs de concentration",
+      "REFLECTIONS": "Définissez des objectifs quotidiens et réfléchissez à vos progrès",
+      "PREFERENCES": "Modifier le profil et gérer les notifications",
+      "ANALYTICS": "Aperçu du temps de concentration et de l'atteinte des objectifs"
+    }
+  },
+  "NOTIF": {
+    "TITLE": "Notifications",
+    "CLOSE": "Fermer",
+    "SETTINGS": "Paramètres"
+  },
+  "SIDEBAR": {
+    "LOGOUT": "Se déconnecter",
+    "SETTINGS": "Paramètres"
+  },
+  "WORKSPACE": {
+    "CHIP_LABEL": "Espace",
+    "MODAL_TITLE": "Changer d'espace",
+    "MODAL_SUBTITLE": "Choisir ou créer un espace",
+    "LIST_TITLE": "Espaces disponibles",
+    "NO_WORKSPACES": "Aucun espace créé.",
+    "ACTIVE": "Actif",
+    "CREATE_SECTION": "Créer un nouvel espace",
+    "NAME_LABEL": "Nom de l'espace",
+    "NAME_PLACEHOLDER": "Entrer le nom de l'espace",
+    "KIND_LABEL": "Type",
+    "KIND_PERSONAL": "Personnel",
+    "KIND_FAMILY": "Famille",
+    "KIND_TEAM": "Équipe",
+    "CREATE_BUTTON": "Créer un espace",
+    "CREATING_BUTTON": "Création en cours…",
+    "CLOSE_BUTTON": "Fermer",
+    "NAME_REQUIRED": "Nom requis",
+    "ERROR": "Erreur lors de la création de l'espace",
+    "LOADING": "Chargement des espaces…"
+  },
+  "GOALS": {
+    "TITLE": "Objectifs quotidiens",
+    "NEW": "Nouvel objectif",
+    "ADD_NEW": "+ Nouvel objectif",
+    "DAILY_GOALS": "Objectifs quotidiens",
+    "NO_GOALS": "Aucun objectif quotidien",
+    "NO_FOCUS_BLOCKS": "Aucun bloc de concentration disponible",
+    "NO_FOCUS_BLOCKS_DATE": "Aucun bloc de concentration pour cette date"
+  },
+  "REFLECTIONS": {
+    "TITLE": "Réflexions",
+    "NO_REFLECTIONS": "Aucune réflexion",
+    "NO_REFLECTIONS_TODAY": "Aucune réflexion pour aujourd'hui",
+    "NO_REFLECTIONS_FOUND": "Aucune réflexion trouvée",
+    "NO_REFLECTIONS_DAY": "Aucune réflexion pour ce jour",
+    "NO_NOTE": "— Pas de note —",
+    "FOCUS_BLOCKS_ON": "Blocs de concentration le {{date}}",
+    "GOALS_PER_FOCUS_BLOCK": "Objectifs par bloc de concentration",
+    "FOCUS_BLOCK": "Bloc de concentration :",
+    "GOAL_LABEL": "Objectif :",
+    "GOALS_LABEL": "Objectifs :"
+  },
+  "COMMON": {
+    "SHOW_MORE": "Afficher plus",
+    "SHOW_LESS": "Afficher moins",
+    "CLOSE": "Fermer",
+    "DAY_DETAILS": "Détails du jour",
+    "CANCEL": "Annuler",
+    "SAVE": "Enregistrer",
+    "CREATE": "Créer",
+    "SCORE": "Score",
+    "VALUE": "Valeur",
+    "TODAY": "aujourd'hui"
+  },
+  "PREFERENCES": {
+    "TITLE": "Paramètres",
+    "SUBTITLE": "Gérez vos préférences personnelles et paramètres de notification",
+    "PROFILE": {
+      "TITLE": "Profil utilisateur",
+      "NAME": "Nom",
+      "NAME_PLACEHOLDER": "Votre nom",
+      "EMAIL": "Email",
+      "EMAIL_PLACEHOLDER": "votre@email.com",
+      "PHONE": "Numéro de téléphone",
+      "PHONE_PLACEHOLDER": "+41 79 123 45 67",
+      "PHONE_HINT": "Au format international (ex. +41 79 123 45 67)"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Notifications",
+      "EMAIL": "Notifications par email",
+      "EMAIL_DESC": "Recevoir des notifications par email",
+      "PUSH": "Notifications push",
+      "PUSH_DESC": "Recevoir des notifications du navigateur",
+      "SMS": "Notifications SMS",
+      "SMS_DESC": "Recevoir des notifications importantes par SMS",
+      "NOTIFICATION_EMAIL": "Email de notification",
+      "NOTIFICATION_EMAIL_PLACEHOLDER": "notification@email.com",
+      "NOTIFICATION_EMAIL_HINT": "Adresse email pour les notifications (si différente)"
+    },
+    "PASSWORD": {
+      "TITLE": "Changer le mot de passe",
+      "CURRENT": "Mot de passe actuel",
+      "NEW": "Nouveau mot de passe",
+      "CONFIRM": "Confirmer le nouveau mot de passe",
+        "MIN_LENGTH": "Au moins 6 caractères",
+      "CHANGE_BUTTON": "Changer le mot de passe"
+    },
+    "SAVE_BUTTON": "Enregistrer"
+  },
+  "TODAY": {
+    "GREETING_MORNING": "Bonjour",
+    "GREETING_AFTERNOON": "Bon après-midi",
+    "GREETING_EVENING": "Bonsoir",
+    "NEW_GOAL": "Nouvel objectif quotidien",
+    "ADD_GOAL": "+ Nouvel objectif quotidien",
+    "GOAL_DESCRIPTION": "Description de l'objectif",
+    "RATE_GOAL": "Évaluer l'objectif",
+    "RATE": "Évaluer",
+      "REFLECT": "Réfléchir",
+      "ADD": "Ajouter",
+      "REFLECTION": "Réflexion",
+      "NOTE": "Note",
+      "NOTE_PLACEHOLDER": "Note courte...",
+      "START": "DÉMARRER",
+      "OVERVIEW": "Vue d'ensemble de la journée",
+    "DAY_REVIEW": "Revue de la journée",
+    "REFLECTION_COUNT": "réflexion(s)",
+    "NEW_REFLECTION": "Nouvelle réflexion",
+    "HIDE_FORM": "Masquer le formulaire",
+    "CURRENT_FOCUS": "Bloc de concentration actuel",
+    "NO_FOCUS": "Aucun bloc de concentration actif",
+    "SELECT_FOCUS_HINT": "Veuillez d'abord sélectionner un bloc de concentration pour créer une réflexion.",
+    "ADD_FOCUS": "+ Bloc de concentration",
+    "ADD_GOAL_BTN": "+ Objectif quotidien",
+    "WEEK_VIEW": "Vue hebdomadaire"
+  },
+  "LOGIN": {
+    "USERNAME": "Nom d'utilisateur",
+    "PASSWORD": "Mot de passe",
+    "LOGIN_BUTTON": "Se connecter",
+    "REGISTER": "S'inscrire"
+  },
+  "REGISTER": {
+    "TITLE": "S'inscrire",
+    "USERNAME": "Nom d'utilisateur",
+    "EMAIL": "E-Mail",
+    "PASSWORD": "Mot de passe",
+    "REPEAT_PASSWORD": "Répéter le mot de passe",
+    "SUBMIT": "S'inscrire",
+    "LOGIN": "Se connecter"
+  },
+  "ANALYTICS": {
+    "OVERVIEW": "Vue d'ensemble des analyses",
+    "FROM": "De",
+    "TO": "À",
+    "FETCH": "Récupérer",
+    "DAY": "Jour",
+    "FOCUS_MINUTES": "Minutes de concentration",
+    "BLOCKS": "Blocs",
+    "AVG_SCORE": "Score moyen"
+  },
+  "FOCUS": {
+    "NEW_TITLE": "Nouveau bloc de concentration",
+    "EDIT_TITLE": "Modifier le bloc de concentration",
+    "LABEL": {
+      "GOAL": "Objectif",
+      "START_DATE": "Date de début",
+      "END_DATE": "Date de fin",
+      "DESCRIPTION": "Description",
+      "CHECKUP_DATE": "Date de contrôle"
+    },
+    "PLACEHOLDER": {
+      "GOAL": "Brève description",
+      "DESCRIPTION": "Quand vérification ? Infos supplémentaires",
+      "REFLECTION": "Brève réflexion"
+    },
+    "EXTRAGOALS": {
+      "TITLE": "Objectifs supplémentaires"
+    },
+    "EXTRA": {
+      "TITLE": "Objectif supplémentaire",
+      "REMOVE": "Supprimer"
+    },
+    "ADD_EXTRA": "Ajouter un autre objectif",
+    "COLOR": "Couleur",
+    "ACTION": {
+      "CANCEL": "Annuler",
+      "SAVE": "Enregistrer",
+      "CREATE": "Créer",
+      "DELETE": "Supprimer"
+    },
+    "REFLECTION": {
+      "TITLE": "Ajouter une réflexion",
+      "SCORE": "Score (1-10)",
+      "NOTE": "Remarque",
+      "SAVE": "Enregistrer la réflexion",
+      "NO_EXISTING": "Aucune réflexion existante"
+    }
+  }
+}

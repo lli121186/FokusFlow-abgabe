@@ -1,0 +1,55 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+.modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #D9D9D9;
+  padding: 16px;
+  border-radius: 6px;
+  min-width: 320px;
+  color: #000000;
+  border: 1px solid #999999;
+}
+.modal input, .modal select {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #000000;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.actions button[type="submit"] {
+  background: #215E99;
+  color: #ffffff;
+  border-color: #215E99;
+}
+
+.actions button[type="submit"]:hover {
+  background: #1a4a7a;
+  box-shadow: 0 2px 8px rgba(33, 94, 153, 0.2);
+}
+
+.actions button[type="button"]:hover {
+  background: #D9D9D9;
+}
